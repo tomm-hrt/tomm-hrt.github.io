@@ -977,6 +977,20 @@ ul+.pend,ol+.pend{margin-top:14px}
 .js .mkb{display:inline-flex}
 .js .mk:not(.all) li.more{display:none}
 .mk.all li.more{animation:up .25s ease-out both}
+/* phone and small tablet: long PPP lists fold, the button shows the rest; desktop and print unchanged */
+.docmore,.pmore{display:none}
+.plan .pmx{margin-top:-4px}
+.pmore:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+@media screen and (max-width:860px){
+.js .docmore{display:inline-flex;justify-self:start}
+.js .docs:not(.all) .doc[data-st="no"]{display:none}
+.docs.all .doc[data-st="no"]{animation:up .25s ease-out both}
+.js .pmore{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:inherit;font-weight:600;line-height:1.3;text-align:left;cursor:pointer;justify-self:start}
+.js .pmore::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s ease-out}
+.js .pmore[aria-expanded="true"]::before{transform:rotate(45deg)}
+.js .pmore[aria-expanded="false"]+.pmx{display:none}
+.pmore[aria-expanded="true"]+.pmx{animation:up .25s ease-out both}
+}
 @media(max-width:860px){.road.four{grid-template-columns:minmax(0,1fr)}.road.four::before{left:10px;right:auto;top:12px;bottom:12px;width:3px;height:auto}.road.four>li{padding-top:0;padding-left:42px}.mk{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -986,7 +1000,7 @@ ul+.pend,ol+.pend{margin-top:14px}
 </div></div>
 <div class="band"><div class="wrap">
 <section class="sec" aria-labelledby="dcs"><h2 id="dcs">Documents for the jury</h2>
-<div class="docs">
+<div class="docs" id="dcl">
 <article class="doc" data-st="ok"><span class="st ok">Available</span><h3>CV in English</h3><p>One page, PDF.</p><button class="btn" type="button" data-doc="cv-en">View</button></article>
 <article class="doc" data-st="ok"><span class="st ok">Available</span><h3>CV in French</h3><p>One page, PDF.</p><button class="btn" type="button" data-doc="cv-fr">View</button></article>
 <article class="doc" data-st="ok"><span class="st ok">Available</span><h3>Job ad of my choice</h3><p><b>Engineering internship, 6 months, Qualcomm, Cork (Ireland).</b> Digital, analog and embedded software design and verification for Snapdragon chips.</p><p>Why this ad: it covers plans A and B, in a large group, in an English-speaking EU country.</p><div class="row"><button class="btn" type="button" data-doc="ad">View</button><a class="btn" href="https://www.fpgajobs.com/company/qualcomm/job/edt-fy27-intern-engineering-internship-2027-6-mont/pYSDU3SVZA/" target="_blank" rel="noopener">Original page ↗</a></div></article>
@@ -999,7 +1013,8 @@ ul+.pend,ol+.pend{margin-top:14px}
 <article class="doc" data-st="ok"><span class="st ok">Available</span><h3>Mobility roadmap and carbon footprint</h3><p>Roadmap and the carbon footprint of my trips (2,950 kg CO₂e for my round trip to Japan), in the Mobility tab.</p><a class="btn" href="#mobility">Open</a></article>
 <article class="doc" data-st="no"><span class="st soon">January 2027</span><h3>PPP presentation slides</h3><p>The slides of my presentation to the jury.</p></article>
 <article class="doc" data-st="no"><span class="st soon">Optional</span><h3>Self-assessment results</h3><p>A one-page summary of my self-assessment tests.</p></article>
-</div></section>
+</div>
+<button class="btn docmore" type="button" aria-expanded="false" aria-controls="dcl">Show the 3 documents still to come</button></section>
 
 <section class="sec" aria-labelledby="prj2"><h2 id="prj2">My career project</h2>
 <p class="intro">Three plans with one thread: I want to start in established companies, from SMEs and mid-caps to large groups, for the security, the room to grow and the international mobility their resources make possible. Plans A and B build directly on my electronics training; plan C applies the same engineering rigour to banking.</p>
@@ -1015,6 +1030,9 @@ ul+.pend,ol+.pend{margin-top:14px}
 <div><dt>The job</dt><dd>Describe digital circuits in VHDL or Verilog, verify them, then implement them on FPGA or in an ASIC.</dd></div>
 <div><dt>Where</dt><dd>Design houses and engineering firms such as EASii IC or ELSYS Design; large groups in semiconductors, aerospace and defence such as STMicroelectronics, Thales, Airbus, Safran or MBDA.</dd></div>
 <div><dt>Why me</dt><dd>VHDL and FPGA skills, and an internship in an ASIC design house.</dd></div>
+</dl>
+<button class="pmore" type="button" aria-expanded="false" aria-controls="plAx">More on plan A</button>
+<dl class="pd pmx" id="plAx">
 <div><dt>How I get there</dt><dd>The INSYS specialisation, then an FPGA or ASIC internship abroad during my gap year.</dd></div>
 <div><dt>Mobility</dt><dd>A design team elsewhere in Europe, for example in Germany, where I can use my German.</dd></div>
 <div><dt>Role models</dt><dd>Yannick Thepaut, Maud Vinet</dd></div>
@@ -1024,6 +1042,9 @@ ul+.pend,ol+.pend{margin-top:14px}
 <div><dt>The job</dt><dd>Develop the C and C++ software that runs on microcontrollers and processors, more and more with AI models running on the device itself (edge AI).</dd></div>
 <div><dt>Where</dt><dd>Aerospace, defence and space groups such as Airbus, Thales, MBDA or Safran; semiconductor companies such as STMicroelectronics; engineering firms such as Capgemini Engineering or ELSYS Design.</dd></div>
 <div><dt>Why me</dt><dd>C firmware on an STM32 board with NanoEdge AI during my EASii IC internship; C, C++ and Python.</dd></div>
+</dl>
+<button class="pmore" type="button" aria-expanded="false" aria-controls="plBx">More on plan B</button>
+<dl class="pd pmx" id="plBx">
 <div><dt>How I get there</dt><dd>The IATI specialisation, then an embedded or edge-AI internship abroad during my gap year.</dd></div>
 <div><dt>Mobility</dt><dd>Japan, where I have already lived and worked, or Germany’s automotive industry.</dd></div>
 <div><dt>Role model</dt><dd>Yannick Thepaut, whose company also develops embedded software</dd></div>
@@ -1033,6 +1054,9 @@ ul+.pend,ol+.pend{margin-top:14px}
 <div><dt>The job</dt><dd>After a competitive exam, join a bank’s General Inspection: three to six years of audit missions lasting a few months, across all the group’s businesses in France and abroad, then a management position.</dd></div>
 <div><dt>Where</dt><dd>France’s major banking groups, such as BPCE, Société Générale or BNP Paribas, depending on my exam results.</dd></div>
 <div><dt>Why me</dt><dd>An engineer’s analytical rigour and data skills, now central to audit work; leadership and partner negotiation as SKITEAM president; a first banking internship at CIC; and close knowledge of banking through my family.</dd></div>
+</dl>
+<button class="pmore" type="button" aria-expanded="false" aria-controls="plCx">More on plan C</button>
+<dl class="pd pmx" id="plCx">
 <div><dt>How I get there</dt><dd>Keep a strong engineering profile, learn the basics of finance and banking regulation, then sit the exams in the autumn of my final year. Banks also run IT and quantitative inspection streams, a natural fit for an engineer.</dd></div>
 <div><dt>Mobility</dt><dd>Missions in France and abroad are part of the programme.</dd></div>
 <div><dt>Role model</dt><dd>Charles Delbrouck</dd></div>
@@ -1046,9 +1070,9 @@ ul+.pend,ol+.pend{margin-top:14px}
 <section class="sec" aria-labelledby="rsc"><h2 id="rsc">Research behind it</h2>
 <p class="intro">Three role models for my three plans, and one apart for the kind of career I want: growing inside a large group and directing major projects. Their current positions were checked on LinkedIn in December 2026.</p>
 <div class="plans">
-<article class="card"><p class="meta">For plans A and B</p><h3>Yannick Thepaut</h3><p class="rmr">Founder and managing director of EASii IC, Grenoble</p><p>An Arts et Métiers engineer, he created EASii IC’s electronics and microelectronics activity in 2002, inside a five-person IT services firm. By 2008 it had more than 100 people and was the company’s only business. He still runs it: ASICs, boards, FPGA, embedded software and its own aerospace and defence products, with a subsidiary in India since 2023.</p><p><b>Why him:</b> he built and still leads the company where I did my embedded systems internship, a mid-sized design house that covers both of my technical plans.</p><p class="src">Sources: <a href="https://fr.linkedin.com/in/yannick-thepaut-72122a" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://easii-ic.com/en/societe/" target="_blank" rel="noopener">EASii IC history</a></p><p class="pend"><span class="st soon">To come</span>Interview notes</p></article>
-<article class="card"><p class="meta">For plan A</p><h3>Maud Vinet</h3><p class="rmr">CEO and co-founder of Quobly, Grenoble</p><p>After a PhD in physics at Université Grenoble Alpes, she joined CEA-Leti in 2001 as a CMOS integration engineer. From 2009 to 2013 she worked in Albany, New York, on FD-SOI technology with IBM and STMicroelectronics, then ran CEA-Leti’s advanced CMOS team and, from 2019, its quantum hardware programme. In 2022 she co-founded Quobly, which builds quantum computers on silicon, and she still leads it as CEO.</p><p><b>Why her:</b> two decades of semiconductor engineering inside large organisations, CEA-Leti, IBM and GlobalFoundries, including years in the United States: the kind of technical career and mobility I am looking for.</p><p class="src">Sources: <a href="https://fr.linkedin.com/in/maud-vinet-quantum" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://www.quobly.io/leadership/maud-vinet/" target="_blank" rel="noopener">Quobly</a></p><p class="pend"><span class="st soon">To come</span>Interview notes</p></article>
-<article class="card"><p class="meta">For plan C</p><h3>Charles Delbrouck</h3><p class="rmr">Director of financial engineering, Caisse d’Epargne Rhône Alpes (Groupe BPCE)</p><p>An ISAE-SUPAERO engineer, he spent ten years in Groupe BPCE’s General Inspection (2011–2021), up to principal inspector in charge of audit, data and methods. At Caisse d’Epargne Rhône Alpes he was then chief of staff to the head of the bank, a green advisory banker and interim head of credit, before becoming director of financial engineering in July 2026, supporting clients with LBO and project financing.</p><p><b>Why him:</b> an engineer who went through the General Inspection and used data to change how audits are run, then held four positions in five years, up to running a department: proof that plan C builds on an engineering degree rather than replacing it.</p><p class="src">Source: <a href="https://fr.linkedin.com/in/charles-delbrouck" target="_blank" rel="noopener">LinkedIn</a></p><p class="pend"><span class="st soon">To come</span>Interview notes</p></article>
+<article class="card"><p class="meta">For plans A and B</p><h3>Yannick Thepaut</h3><p class="rmr">Founder and managing director of EASii IC, Grenoble</p><button class="pmore" type="button" aria-expanded="false" aria-controls="rmTx">Career path</button><p class="pmx" id="rmTx">An Arts et Métiers engineer, he created EASii IC’s electronics and microelectronics activity in 2002, inside a five-person IT services firm. By 2008 it had more than 100 people and was the company’s only business. He still runs it: ASICs, boards, FPGA, embedded software and its own aerospace and defence products, with a subsidiary in India since 2023.</p><p><b>Why him:</b> he built and still leads the company where I did my embedded systems internship, a mid-sized design house that covers both of my technical plans.</p><p class="src">Sources: <a href="https://fr.linkedin.com/in/yannick-thepaut-72122a" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://easii-ic.com/en/societe/" target="_blank" rel="noopener">EASii IC history</a></p><p class="pend"><span class="st soon">To come</span>Interview notes</p></article>
+<article class="card"><p class="meta">For plan A</p><h3>Maud Vinet</h3><p class="rmr">CEO and co-founder of Quobly, Grenoble</p><button class="pmore" type="button" aria-expanded="false" aria-controls="rmVx">Career path</button><p class="pmx" id="rmVx">After a PhD in physics at Université Grenoble Alpes, she joined CEA-Leti in 2001 as a CMOS integration engineer. From 2009 to 2013 she worked in Albany, New York, on FD-SOI technology with IBM and STMicroelectronics, then ran CEA-Leti’s advanced CMOS team and, from 2019, its quantum hardware programme. In 2022 she co-founded Quobly, which builds quantum computers on silicon, and she still leads it as CEO.</p><p><b>Why her:</b> two decades of semiconductor engineering inside large organisations, CEA-Leti, IBM and GlobalFoundries, including years in the United States: the kind of technical career and mobility I am looking for.</p><p class="src">Sources: <a href="https://fr.linkedin.com/in/maud-vinet-quantum" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://www.quobly.io/leadership/maud-vinet/" target="_blank" rel="noopener">Quobly</a></p><p class="pend"><span class="st soon">To come</span>Interview notes</p></article>
+<article class="card"><p class="meta">For plan C</p><h3>Charles Delbrouck</h3><p class="rmr">Director of financial engineering, Caisse d’Epargne Rhône Alpes (Groupe BPCE)</p><button class="pmore" type="button" aria-expanded="false" aria-controls="rmDx">Career path</button><p class="pmx" id="rmDx">An ISAE-SUPAERO engineer, he spent ten years in Groupe BPCE’s General Inspection (2011–2021), up to principal inspector in charge of audit, data and methods. At Caisse d’Epargne Rhône Alpes he was then chief of staff to the head of the bank, a green advisory banker and interim head of credit, before becoming director of financial engineering in July 2026, supporting clients with LBO and project financing.</p><p><b>Why him:</b> an engineer who went through the General Inspection and used data to change how audits are run, then held four positions in five years, up to running a department: proof that plan C builds on an engineering degree rather than replacing it.</p><p class="src">Source: <a href="https://fr.linkedin.com/in/charles-delbrouck" target="_blank" rel="noopener">LinkedIn</a></p><p class="pend"><span class="st soon">To come</span>Interview notes</p></article>
 </div>
 <article class="card apart"><p class="meta">Apart from my three plans: the career I want inside a large group</p><h3>Laetitia Daudet</h3><p class="rmr">Electrical grid connection specialist at TotalEnergies</p><p>A Supélec engineer (2008), she spent nearly fifteen years at RTE, France’s electricity transmission operator, then joined TotalEnergies in 2023, where she works on an offshore wind farm project off the coast of northern France.</p>
 <div class="ap2">
@@ -1922,6 +1946,11 @@ if(pj&&!rm()&&"IntersectionObserver" in window){pj.classList.add("pre");const io
 /* folded lists: one button shows the rest, and says how many */
 document.querySelectorAll(".mkb").forEach(b=>{const box=document.getElementById(b.getAttribute("aria-controls"));if(!box)return;const n=b.dataset.more;
 b.addEventListener("click",()=>{const open=!box.classList.contains("all");box.classList.toggle("all",open);b.setAttribute("aria-expanded",String(open));b.textContent=open?"Show fewer facts":"Show "+n+" more facts and their sources";});});
+/* PPP on a phone: documents still to come, and the details of each plan and role model */
+document.querySelectorAll(".docmore").forEach(b=>{const box=document.getElementById(b.getAttribute("aria-controls"));if(!box)return;const n=box.querySelectorAll('.doc[data-st="no"]').length;
+if(!n){b.remove();return;}const label=o=>o?"Hide the documents still to come":"Show the "+(n>1?n+" documents":"document")+" still to come";b.textContent=label(false);
+b.addEventListener("click",()=>{const open=!box.classList.contains("all");box.classList.toggle("all",open);b.setAttribute("aria-expanded",String(open));b.textContent=label(open);});});
+document.querySelectorAll(".pmore").forEach(b=>b.addEventListener("click",()=>b.setAttribute("aria-expanded",String(b.getAttribute("aria-expanded")!=="true"))));
 }
 </script>
 <script>
