@@ -846,6 +846,12 @@ button.pin.tgt i::after{content:"";position:absolute;inset:6px;border-radius:50%
 .rows li{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .rows b{font-size:17px}
 .lvl{color:var(--acc);font-weight:500;white-space:nowrap}
+.spg{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:clamp(20px,3vw,44px);align-items:start}
+.spg>.rows{grid-column:1;grid-row:1}
+.sph{grid-column:2;grid-row:1;list-style:none;margin:0;padding:0}
+.sph figure{margin:0;display:grid;gap:7px}
+.sph figcaption{font-size:14px;line-height:1.35;color:var(--mut)}
+@media(max-width:1000px){.spg{grid-template-columns:minmax(0,1fr)}.spg>.rows,.sph{grid-column:auto;grid-row:auto}.sph{max-width:300px}}
 @media(max-width:760px){.ski{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr) auto}.rows li p{grid-column:1/-1;grid-row:2}.lgh img{width:68px}.smed{grid-template-columns:minmax(0,1fr)}.smed .tvid{max-width:340px}}
 </style>
 <div class="vh band"><div class="wrap">
@@ -884,13 +890,16 @@ button.pin.tgt i::after{content:"";position:absolute;inset:6px;border-radius:50%
 </div>
 </section>
 <section class="sec" aria-labelledby="spt"><h2 id="spt">Sports and music</h2>
+<div class="spg">
+<ul class="sph" aria-label="Photo of me skiing"><li><figure><button class="ph" type="button" aria-haspopup="dialog" data-full="assets/sport/full/freeride-powder.jpg" data-w="900" data-h="1600"><img src="assets/sport/freeride-powder.jpg" alt="A skier in a dark jacket and helmet lying on one side in deep fresh snow, skis alongside, below a snowy couloir lined with pine trees" width="540" height="720" loading="lazy"></button><figcaption>Me in fresh powder, at the foot of a couloir</figcaption></figure></li></ul>
 <ul class="rows">
 <li><b>Skiing</b><p>Raised in Grenoble, I have skied all my life. Today I mostly ski freeride: I stopped competing after the Flèche giant-slalom races, because racing did not interest me.</p><span class="lvl">Freeride</span></li>
 <li><b>Volleyball</b><p>Team captain for the second year running in the French university championship (FFSU), Level 1. I play outside hitter (R4).</p><span class="lvl">FFSU Level 1</span></li>
 <li><b>Basketball</b><p>My second team sport, also at university level.</p><span class="lvl">University level</span></li>
 <li><b>Tennis</b><p>Played for pleasure.</p><span class="lvl">Recreational</span></li>
 <li><b>Guitar</b><p>Acoustic guitar, which I have played for more than eight years.</p><span class="lvl">8+ years</span></li>
-</ul></section>
+</ul>
+</div></section>
 <section class="sec" aria-labelledby="glp"><div class="ski">
 <div><p class="meta">Member, 2013–2019</p><h2 id="glp">Les Galapiats</h2>
 <p style="margin-top:12px">Team Les Galapiats is an association in Grenoble where, since 1974, young people aged 10 to 17 build race cars inspired by motorsport and learn to drive them. That is where I learned to build and drive 2/3-scale race cars with 2- or 4-cylinder engines.</p>
