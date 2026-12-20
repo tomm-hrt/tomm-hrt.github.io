@@ -833,14 +833,20 @@ button.pin.tgt i::after{content:"";position:absolute;inset:6px;border-radius:50%
 .ski .todo{margin-top:16px}
 .ski .uact{margin-top:18px}
 .ski .pend{margin-top:14px}
-.ski+.gset{margin-top:14px}
+.ski+.smed,.smed+.gset{margin-top:14px}
+.smed{display:grid;grid-template-columns:minmax(0,256fr) minmax(0,81fr);gap:18px;align-items:start}
+.smed ul{list-style:none;margin:0;padding:0}
+.smed figure{margin:0;display:grid;gap:7px}
+.smed figcaption{font-size:14px;line-height:1.35;color:var(--mut)}
+.smed .ph img{aspect-ratio:16/9}
+.smed video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:10px;background:var(--card)}
 .lgh{display:flex;align-items:center;gap:16px}
 .lgh img{flex:none;width:88px;height:auto}
 .rows{list-style:none;padding:0;border-top:1px solid var(--rule)}
 .rows li{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .rows b{font-size:17px}
 .lvl{color:var(--acc);font-weight:500;white-space:nowrap}
-@media(max-width:760px){.ski{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr) auto}.rows li p{grid-column:1/-1;grid-row:2}.lgh img{width:68px}}
+@media(max-width:760px){.ski{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr) auto}.rows li p{grid-column:1/-1;grid-row:2}.lgh img{width:68px}.smed{grid-template-columns:minmax(0,1fr)}.smed .tvid{max-width:340px}}
 </style>
 <div class="vh band"><div class="wrap">
 <div><h1>Sport &amp; activities</h1><p>Mountains, team sports, music and a racing-car workshop. This year the mountains are also my biggest responsibility.</p></div>
@@ -860,6 +866,10 @@ button.pin.tgt i::after{content:"";position:absolute;inset:6px;border-radius:50%
 <p class="pend"><span class="st wip">In progress</span>Final figures, partners and photos of the ski week will be added after 13 March 2027</p>
 </div>
 <div class="hl"><div><b><span data-n="450">450</span>+</b><span>participants at the ski week</span></div><div><b>€<span data-n="250">250</span>k+</b><span>ski week budget</span></div><div><b><span data-n="30">30</span>+</b><span>members in the bureau and teams</span></div><div><b><span data-n="2">2</span> weekends</b><span>of 4 days in the Pyrenees, 250 participants each</span></div></div>
+</div>
+<div class="smed">
+<ul aria-label="Photo of the team"><li><figure><button class="ph" type="button" aria-haspopup="dialog" data-full="assets/sport/skiteam-team.jpg" data-w="1600" data-h="900"><img src="assets/sport/skiteam-team.jpg" alt="Seven skiers in helmets standing side by side in the snow and smiling, with snow-covered mountains behind them" width="1600" height="900" loading="lazy"></button><figcaption>Members of the team during the scouting weekend, December 2026</figcaption></figure></li></ul>
+<figure class="tvid"><video controls preload="none" playsinline poster="assets/sport/skiteam-teaser-poster.jpg" width="720" height="1280" aria-label="Ski week teaser, 30 seconds" aria-describedby="tvd"><source src="assets/sport/skiteam-teaser.mp4" type="video/mp4"><track kind="captions" src="assets/sport/skiteam-teaser.vtt" srclang="en" label="English"><a href="assets/sport/skiteam-teaser.mp4">Watch the teaser</a></video><figcaption>The teaser I made for the ski week, cut to 30 seconds for this page, with background music.</figcaption><p class="sr" id="tvd">Its title cards, in French, announce La Plagne, 6–13 March 2027, then show the scouting trip, the residences at the foot of the slopes, the slopes, powder snow, the three schools together and the afternoon activities.</p></figure>
 </div>
 <div class="gset">
 <div class="ghd"><h3>Scouting La Plagne, December 2026</h3><div class="gnav"><button class="btn gp" type="button" aria-label="Previous photos of the scouting weekend">←</button><button class="btn gn" type="button" aria-label="Next photos of the scouting weekend">→</button></div></div>
