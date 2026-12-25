@@ -1007,22 +1007,25 @@ button.pin[data-p=tor] span{margin-bottom:-6px}}
 .smed .ph img{aspect-ratio:16/9}
 .vbox{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--card)}
 .vbox video{display:block;width:100%;height:auto;aspect-ratio:9/16}
-.vpl{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:0 0 14%;border:0;background:none;color:var(--silk);font:500 var(--t1)/1.2 "IBM Plex Sans",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s ease,visibility .2s}
+.vpl{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:0 0 14%;border:0;background:url(assets/sport/skiteam-teaser-poster.jpg) center/cover no-repeat;color:var(--silk);font:500 var(--t1)/1.2 "IBM Plex Sans",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s ease}
 .vpl[hidden]{display:none}
 .vdi{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--gold);color:#1d1606;box-shadow:0 0 0 5px color-mix(in srgb,#0c3324 78%,transparent),0 10px 26px rgba(6,22,16,.45);transition:transform .16s var(--ease)}
 .vdi .ic{width:42px;height:42px}
 .vla{padding:7px 14px;border-radius:999px;background:color-mix(in srgb,#0c3324 88%,transparent)}
 .vpl:active .vdi{transform:scale(.94)}
 .vpl:focus-visible{outline:3px solid var(--gold);outline-offset:-6px;border-radius:12px}
-[data-s=on] .vpl{opacity:0;visibility:hidden}
+[data-s=on] .vpl{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+[data-s=img] .vpl{background:none}
+[data-s=img] .vdi{display:none}
+.vbox>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 [data-s=load] .vdi .ic{opacity:.35}
 [data-s=load] .vdi::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid transparent;border-top-color:var(--silk);animation:vtu .8s linear infinite}
 @keyframes vtu{to{transform:rotate(1turn)}}
 @media (hover:hover) and (pointer:fine){.vpl:hover .vdi{transform:scale(1.07)}.vpl:active .vdi{transform:scale(.96)}}
-.vfs{margin-top:12px}
+.vlk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;font-size:var(--t1)}
 .vfs[hidden]{display:none}
 .vms{margin-top:10px;font-size:var(--t1);line-height:1.35}
-.vms a{white-space:nowrap}
+.vlk a{white-space:nowrap}
 .lgh{display:flex;align-items:center;gap:16px}
 .lgh img{flex:none;width:88px;height:auto}
 .rows{list-style:none;padding:0;border-top:1px solid var(--rule)}
@@ -1058,7 +1061,7 @@ button.pin[data-p=tor] span{margin-bottom:-6px}}
 </div>
 <div class="smed">
 <ul aria-label="Photo of the team"><li><figure><button class="ph" type="button" aria-haspopup="dialog" data-full="assets/sport/skiteam-team.jpg" data-w="1600" data-h="900"><img src="assets/sport/skiteam-team.jpg" alt="Seven skiers in helmets standing side by side in the snow and smiling, with snow-covered mountains behind them" width="1600" height="900" loading="lazy"></button><figcaption>Members of the team during the scouting weekend, December 2026</figcaption></figure></li></ul>
-<div class="tvid"><figure><div class="vbox"><video controls preload="none" playsinline poster="assets/sport/skiteam-teaser-poster.jpg" width="720" height="1280" aria-label="Ski week teaser, 30 seconds" aria-describedby="tvd"><source src="assets/sport/skiteam-teaser.mp4" type="video/mp4"><track kind="captions" src="assets/sport/skiteam-teaser.vtt" srclang="en" label="English"><a href="assets/sport/skiteam-teaser.mp4">Watch the teaser</a></video><button class="vpl" type="button" aria-describedby="tvd" hidden><span class="vdi"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vla">Play the teaser</span></button></div><p class="sr" id="tvd">Its title cards, in French, announce La Plagne, 6–13 March 2027, then show the scouting trip, the residences at the foot of the slopes, the slopes, powder snow, the three schools together and the afternoon activities.</p><figcaption>The teaser I made for the ski week, cut to 30 seconds for this page, with background music.</figcaption></figure><p class="vms" role="status" hidden><span></span> <a href="https://tomm-hrt.github.io/assets/sport/skiteam-teaser.mp4" target="_blank" rel="noopener">Open the video file ↗</a></p><button class="btn vfs" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg>Full screen</button></div>
+<div class="tvid"><figure><div class="vbox"><video src="assets/sport/skiteam-teaser.mp4" controls preload="none" playsinline poster="assets/sport/skiteam-teaser-poster.jpg" width="720" height="1280" aria-label="Ski week teaser, 30 seconds" aria-describedby="tvd"><track kind="captions" src="assets/sport/skiteam-teaser.vtt" srclang="en" label="English"><a href="assets/sport/skiteam-teaser.mp4">Watch the teaser</a></video><button class="vpl" type="button" aria-describedby="tvd" hidden><span class="vdi"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vla">Play the teaser</span></button></div><p class="sr" id="tvd">Its title cards, in French, announce La Plagne, 6–13 March 2027, then show the scouting trip, the residences at the foot of the slopes, the slopes, powder snow, the three schools together and the afternoon activities.</p><figcaption>The teaser I made for the ski week, cut to 30 seconds for this page, with background music.</figcaption></figure><p class="vms" role="status" hidden></p><div class="vlk"><button class="btn vfs" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg>Full screen</button><a href="https://tomm-hrt.github.io/assets/sport/skiteam-teaser.mp4" target="_blank" rel="noopener">Open the video file ↗</a></div></div>
 </div>
 <div class="gset">
 <div class="ghd"><h3>Scouting La Plagne, December 2026</h3><div class="gnav"><button class="btn gp" type="button" aria-label="Previous photos of the scouting weekend">←</button><button class="btn gn" type="button" aria-label="Next photos of the scouting weekend">→</button></div></div>
@@ -1406,7 +1409,8 @@ ul+.pend,ol+.pend{margin-top:14px}
 #lb,#vb{padding:0;border:0;border-radius:14px;background:#0b1411;color:#e6eee9;max-width:96vw;max-height:96vh;max-height:96svh;min-width:min(340px,96vw);overflow:hidden}
 #lb[open],#vb[open]{display:block}
 #lb::backdrop,#vb::backdrop{background:rgba(3,10,8,.88)}
-#vb video{display:block;width:auto;max-width:100%;margin-inline:auto;aspect-ratio:9/16;height:min(calc(96vh - 66px),calc(96vw*16/9));height:min(calc(96svh - 66px),calc(96vw*16/9))}
+#vb img~video{display:none}
+#vb video,#vb img{display:block;width:auto;max-width:100%;margin-inline:auto;aspect-ratio:9/16;height:min(calc(96vh - 66px),calc(96vw*16/9));height:min(calc(96svh - 66px),calc(96vw*16/9))}
 .lbs{position:relative;overflow:hidden;margin-inline:auto;background:#16211d center/cover no-repeat}
 .lbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #lbT.soft{object-fit:cover;filter:blur(10px);transform:scale(1.08)}
@@ -1940,52 +1944,92 @@ document.addEventListener("load",seen,true);document.addEventListener("error",se
 }
 </script>
 <script>
-/* the teaser: a press anywhere on the picture plays it, full screen works from the first press, and a browser that refuses says so */
+/* the teaser: one press on the picture plays it. The page then checks that it really moves and, if it does not, goes on by itself to the next way:
+   the file as the browser asks for it, the page's own copy of it, the same without sound, and last a silent moving picture.
+   The link to the file stays under the player whatever happens. */
 {
-const fig=document.querySelector(".tvid"),old=fig.querySelector("video"),file=fig.querySelector("source"),box=fig.querySelector(".vbox"),go=fig.querySelector(".vpl"),la=fig.querySelector(".vla"),fs=fig.querySelector(".vfs"),no=fig.querySelector(".vms");
-/* a private copy of this page, in Claude, opens its files to the page alone, and refuses a player that asks for the video by itself, as an iPhone's can.
-   There the page fetches the video and hands it over, to a player that has not been refused before. */
-const alone=!!window.claude,v=alone?old.cloneNode(false):old;if(alone)old.replaceWith(v);
-let slow=0,watch=0,soon=0,last=0,big=null,wide=false,want=false,copy=null;
-const state=s=>{clearTimeout(slow);box.dataset.s=s;v.controls=s==="on";la.textContent=s==="load"?"Loading…":"Play the teaser";};
-const tell=t=>{no.firstChild.textContent=t;no.hidden=!t;};
-const out=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();else if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();if(big&&big.open)big.close();};
-const fail=()=>{want=false;if(box.dataset.s==="idle")return;wide=false;out();v.pause();state("idle");tell("The video could not play here.");};
-const play=()=>{v.play().catch(e=>{if(e.name==="NotAllowedError"){state("idle");tell("The video is ready: press play.");}else if(e.name!=="AbortError")hand();});};
-/* the page's own way to the file, also used when a browser's player is let down: it goes on from the same place.
-   It starts once its size is known: WebKit stumbles on it sooner. */
-const hand=()=>{if(v.src){fail();return;}if(copy)return;const c=copy=new AbortController();
-fetch(file.src,{signal:c.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw r;return r.blob();}).then(b=>{
-if(!v.paused&&v.readyState>2){copy=null;return;}
-const t=v.currentTime,on=()=>{clearTimeout(soon);v.removeEventListener("loadedmetadata",on);if(want)play();};
-v.src=URL.createObjectURL(b);if(t)v.currentTime=t;if(want){v.addEventListener("loadedmetadata",on);soon=setTimeout(on,1200);}}).catch(()=>{copy=null;if(!c.signal.aborted)fail();});};
-const start=()=>{if(!v.paused)return;want=true;
-if(box.dataset.s!=="on"){state("load");tell("");slow=setTimeout(()=>tell("Still loading."),6000);}
-if(alone&&!v.src)hand();else if(v.error||v.networkState===3)v.load();
-play();};
-/* let down without a word: nothing to play, and nothing arriving any more */
-v.addEventListener("progress",()=>{last=Date.now();});
-v.addEventListener("pause",()=>{if(!v.error)want=false;});
-v.addEventListener("play",()=>{want=true;last=Date.now();clearInterval(watch);watch=setInterval(()=>{if(v.paused||v.src)clearInterval(watch);else if(v.readyState<3&&Date.now()-last>2500)hand();},500);});
-v.addEventListener("playing",()=>{if(copy&&!v.src&&box.dataset.s==="load")copy.abort();const had=document.activeElement===go;state("on");tell("");if(had){v.tabIndex=0;v.focus({preventScroll:true});}});
-v.addEventListener("error",hand);file.addEventListener("error",hand);
+const fig=document.querySelector(".tvid"),q=s=>fig.querySelector(s),box=q(".vbox"),go=q(".vpl"),la=q(".vla"),fs=q(".vfs"),no=q(".vms"),words=q("track");
+let v=q("video");const file=v.src;
+/* a browser may wait for the captions before it starts: they join once it plays */
+words.remove();
+/* in Claude, a private copy of this page opens its files to the page, and may refuse them to a player that asks by itself */
+const ways=window.claude?["copy","text","file"]:["file","copy","text"];
+/* one player for each way: a player that has been refused once can stay stuck */
+const el=ways.map((w,i)=>{if(!i&&w==="file")return v;const n=v.cloneNode(false);n.removeAttribute("src");n.preload="metadata";return n;});
+let press=0,at=0,hush=0,asked=false,wide=false,slow=0,part="",got=null,pic=null,big=null;const gave=[];
+const label=()=>{const s=box.dataset.s;la.textContent=s==="load"?"Loading…"+part:s==="img"?"Stop":"Play the teaser";};
+const tell=t=>{no.textContent=t;no.hidden=!t;};
+const state=s=>{clearTimeout(slow);box.dataset.s=s;v.controls=s==="on";label();if(s==="load")slow=setTimeout(()=>tell("Still loading."),6000);};
+/* back to loading after a false start: the keyboard goes back to the button */
+const again=()=>{const had=document.activeElement===v;state("load");if(had)go.focus({preventScroll:true});};
+const rest=t=>{press++;wide=false;out();v.pause();if(pic){pic.remove();pic=null;}state("idle");tell(t);};
+const show=n=>{if(n===v)return;v.pause();v.replaceWith(n);v=n;};
+/* the page's own copy, with how much of it has arrived */
+const bytes=()=>got??=fetch(file,{cache:"no-store"}).then(async r=>{if(!r.ok)throw Error(r.status);
+const all=+r.headers.get("content-length"),from=r.body.getReader(),list=[];let n=0;
+for(let x;!(x=await from.read()).done;){list.push(x.value);n+=x.value.length;if(all>=n){part=" "+Math.min(99,Math.round(100*n/all))+"%";label();}}
+part="";label();return new Blob(list,{type:"video/mp4"});}).catch(e=>{got=null;part="";throw e;});
+const give=i=>gave[i]??=(async()=>{const n=el[i];
+if(ways[i]==="file"){n.preload="metadata";if(!n.src)n.src=file;return;}
+const b=await bytes();
+n.src=ways[i]==="copy"?URL.createObjectURL(b):await new Promise((ok,bad)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=bad;f.readAsDataURL(b);});})().catch(e=>{gave[i]=null;throw e;});
+/* a player that has just been given its source starts better once it knows its size */
+const size=n=>new Promise(ok=>{if(n.readyState||n.error)return ok();const t=setTimeout(ok,1500);for(const e of["loadedmetadata","error"])n.addEventListener(e,()=>{clearTimeout(t);ok();},{once:true});});
+/* starts a player and answers "" once its picture has moved, or what is wrong: "file" (nothing to play), "start" (it has the file and stays still),
+   "held" (it does not even try), "press" (it wants another press), "left" (the visitor moved on) */
+const plays=(n,me,enough)=>new Promise(end=>{const own=n.src!==file,from=n.currentTime;let mark="",seen=performance.now();
+const say=r=>{clearInterval(eye);end(r);},eye=setInterval(()=>{if(me!==press)return say("left");if(n.currentTime>from+.3)return say("");if(n.error||enough&&enough())return say("file");
+const now=performance.now(),m=[n.currentTime,n.readyState,n.networkState,n.paused,n.buffered.length&&n.buffered.end(0)].join();if(m!==mark){mark=m;seen=now;}
+if(now-seen>(own||n.paused||n.readyState>2?1800:n.networkState===2?4000:2500))say(n.paused?"held":n.readyState>2?"start":"file");},100);
+if(n.error)n.load();if(!own)n.preload="auto";
+n.play().catch(e=>{if(e.name==="NotAllowedError")say("press");else if(e.name!=="AbortError")say("file");});});
+const attempt=async(i,me,t)=>{const n=el[i];if(!n){moving(me);return;}
+if(i>at&&isFull())wide=true;at=i;show(n);v.controls=false;
+if(ways[i]!=="file"&&!n.readyState){try{await give(i);await size(n);}catch{if(me===press)attempt(i+1,me,t);return;}if(me!==press)return;}
+else if(!n.src)give(i);
+if(t)n.currentTime=t;
+let why=await plays(n,me);
+/* nothing arrives: the page asks for the file too, and the first of the two goes on */
+if(why==="file"&&ways[i]==="file"&&!n.error&&el[i+1]){let there=false;give(i+1).then(()=>{there=true;},()=>{there=true;});while(why==="file"&&!n.error&&!there)why=await plays(n,me,()=>there);}
+if(me!==press)return;
+if(!why)return moves();
+if(why==="press"&&!asked){asked=true;rest("The video is ready: press play.");return;}
+/* it has the file and does not start: the sound may be what is refused */
+if(why!=="file"&&hush!==me){hush=me;again();n.pause();n.muted=true;why=await plays(n,me);if(me!==press)return;if(!why)return moves();}
+again();if(why==="file")attempt(i+1,me,t);else moving(me);};
+const moves=()=>{asked=false;box.dataset.way=ways[at];state("on");tell(v.muted?"Playing without sound: turn it on in the player.":"");v.append(words);if(wide&&!isFull())enter();wide=false;};
+/* last: the same pictures as an image, which needs no player */
+const moving=me=>{v.pause();pic=new Image(360,640);pic.alt="Ski week teaser, without sound";
+pic.onload=()=>{if(me!==press)return;const b=big&&big.open;if(!b&&isFull()){wide=true;out();}
+(b?big.firstChild:box).prepend(pic);box.dataset.way="img";state("img");tell("This browser would not start the video: here it is without sound.");if(wide)large();wide=false;};
+pic.onerror=()=>{if(me===press){at=0;gave.length=0;rest("The video could not play here.");}};pic.src="assets/sport/skiteam-teaser.webp";};
+const start=()=>{const me=++press;state("load");tell("");
+/* the press counts for the players that may be needed later too */
+for(const n of el)if(!n.src){n.play().catch(()=>{});n.pause();}
+attempt(at,me);};
+for(const n of el){
+n.addEventListener("playing",()=>{if(n!==v||box.dataset.s!=="load")return;const had=document.activeElement===go;state("on");if(had){v.tabIndex=0;v.focus({preventScroll:true});}});
+n.addEventListener("error",()=>{if(n!==v||!n.src||!el[at+1])return;
+if(box.dataset.s==="idle"){give(++at).catch(()=>{});show(el[at]);v.controls=false;}
+else if(box.dataset.s==="on"){const t=n.currentTime;again();attempt(at+1,++press,t);}});
 /* at the end, back to the page and to the poster */
-v.addEventListener("ended",()=>{out();setTimeout(()=>{const had=document.activeElement===v;state("idle");v.load();if(had)go.focus({preventScroll:true});},400);});
-/* where full screen is refused: as large as the page allows */
+n.addEventListener("ended",()=>{if(n===v)setTimeout(()=>{const had=document.activeElement===v;rest("");v.currentTime=0;if(had)go.focus({preventScroll:true});},400);});}
+/* full screen: as the browser does it or, where it is refused, as large as the page allows */
+const isFull=()=>document.fullscreenElement||document.webkitFullscreenElement||v.webkitDisplayingFullscreen||big&&big.open;
+const out=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();else if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();if(big&&big.open)big.close();};
 const large=()=>{if(!big){big=document.createElement("dialog");big.id="vb";big.setAttribute("aria-label","Ski week teaser");big.innerHTML='<div></div><div class="lbb"><p>Ski week teaser</p><button class="btn" type="button">Close</button></div>';document.body.append(big);
 big.querySelector("button").addEventListener("click",()=>big.close());big.addEventListener("click",e=>{if(e.target===big)big.close();});
-big.addEventListener("close",()=>{v.pause();box.prepend(v);fs.focus({preventScroll:true});});}
-if(!big.open){big.firstChild.append(v);big.showModal();}};
+big.addEventListener("close",()=>{v.pause();box.prepend(...big.firstChild.children);fs.focus({preventScroll:true});});}
+if(!big.open){big.firstChild.append(...pic?[pic]:[v]);big.showModal();}};
+const ask=()=>(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&(v.requestFullscreen||v.webkitRequestFullscreen);
 /* iPhones only let the video itself go full screen, once its size is known */
-const enter=()=>{wide=false;try{v.webkitEnterFullscreen();}catch{large();return;}setTimeout(()=>{if(!v.webkitDisplayingFullscreen&&!v.paused)large();},1500);};
-const full=()=>{start();const ask=v.requestFullscreen||v.webkitRequestFullscreen;
-if(ask&&(document.fullscreenEnabled||document.webkitFullscreenEnabled))Promise.resolve(ask.call(v)).catch(large);
-else if(!v.webkitEnterFullscreen)large();else if(v.readyState)enter();else wide=true;};
-v.addEventListener("loadedmetadata",()=>{if(wide)enter();});
-go.addEventListener("click",start);fs.addEventListener("click",full);
-addEventListener("hashchange",()=>{if(!box.offsetParent){want=false;out();v.pause();if(box.dataset.s==="load")state("idle");}});
+const enter=()=>{if(pic)large();else if(ask())Promise.resolve(ask().call(v)).catch(large);
+else if(v.webkitEnterFullscreen){try{v.webkitEnterFullscreen();}catch{large();return;}setTimeout(()=>{if(!isFull()&&!v.paused)large();},1500);}else large();};
+go.addEventListener("click",()=>{if(box.dataset.s==="img")rest("");else start();});
+fs.addEventListener("click",()=>{if(!pic&&v.paused)start();if(pic||ask()&&v.src||v.readyState)enter();else wide=true;});
+addEventListener("hashchange",()=>{if(!box.offsetParent&&!isFull()){if(box.dataset.s==="on"){press++;v.pause();}else if(box.dataset.s!=="idle")rest("");}});
 /* its size and first images are fetched when the visitor gets near, so that it starts at once */
-new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){v.preload="metadata";if(alone)hand();io.disconnect();}},{rootMargin:"300px"}).observe(fig);
+new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();give(at).catch(()=>{});show(el[at]);v.controls=false;}},{rootMargin:"300px"}).observe(window.claude?fig.closest(".view"):fig);
 state("idle");go.hidden=fs.hidden=false;
 }
 </script>
