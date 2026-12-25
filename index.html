@@ -73,6 +73,12 @@ img{max-width:100%;display:block}
 .btn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .btn.fill{background:var(--gold);border-color:var(--gold);color:#1d1606}
 .btn.fill:hover{background:color-mix(in srgb,var(--gold) 85%,#fff)}
+/* magnetic buttons: while the mouse is near, the pill is drawn as a soft shape and the label slides inside it */
+.mgl{display:inline-flex;align-items:center;gap:8px}
+.mgs{position:absolute;inset:-1.5px;width:calc(100% + 3px);height:calc(100% + 3px);overflow:visible;pointer-events:none;z-index:-1;visibility:hidden;fill:var(--gold);transition:fill .15s ease}
+.btn.fill.mg{position:relative;isolation:isolate;background:none;border-color:transparent}
+.mg .mgs{visibility:visible}
+.mg:hover .mgs{fill:color-mix(in srgb,var(--gold) 85%,#fff)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
@@ -256,7 +262,7 @@ body:not(.js) .seg .btn:is([aria-selected=true],[aria-pressed=true]){background:
 <form class="sbf" id="sbf" autocomplete="off"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="sbi" placeholder="Search the portfolio" aria-label="Search the portfolio, in English or French" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="60"><kbd class="sbk" aria-hidden="true"></kbd><button class="ib" type="button" id="sbx" aria-label="Close the search"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></form>
 <div class="sbp" id="sbp"><p class="sr" id="sbs" role="status"></p><div id="sbr"></div></div></div>
 <button class="tsw" type="button" role="switch" aria-checked="false" aria-label="Dark theme" title="Light or dark theme"><span class="tst" aria-hidden="true"><svg class="ic"><use href="#i-sun"/></svg><svg class="ic"><use href="#i-moon"/></svg><span class="tsk"><b><svg class="ic"><use href="#i-sun"/></svg><svg class="ic"><use href="#i-moon"/></svg></b></span></span></button>
-<a class="btn fill cta" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
+<a class="btn fill cta" href="#contact" data-mag><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
 <button class="ib mbt" type="button" aria-expanded="false" aria-controls="mpn" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16"/><path d="M4 15.5h16"/></svg></button>
 <div class="mpn" id="mpn"></div>
 </header>
@@ -379,7 +385,7 @@ body:not(.js) .seg .btn:is([aria-selected=true],[aria-pressed=true]){background:
 <div class="stat"><span class="ds" aria-hidden="true">D1</span><span class="led" aria-hidden="true"></span><p><b>Looking for a 6-month engineering internship abroad</b><span>During my gap year, between September 2027 and September 2028</span></p></div>
 </div>
 <div class="acts">
-<button class="btn fill" type="button" data-doc="cv-en">View my CV</button>
+<button class="btn fill" type="button" data-doc="cv-en" data-mag>View my CV</button>
 <button class="btn" type="button" data-doc="cv-fr">CV en français</button>
 <a class="btn" href="https://www.youtube.com/shorts/WRBA8_XXCpk" target="_blank" rel="noopener">Video pitch ↗</a>
 <a class="btn" href="https://www.linkedin.com/in/tom-hanriot-sauveur-a3a288382" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -424,7 +430,7 @@ body:not(.js) .seg .btn:is([aria-selected=true],[aria-pressed=true]){background:
 
 <div class="band" style="padding-top:0"><div class="wrap jury">
 <div><h2>PPP jury, January 2027</h2><p>Everything requested for the M1 Personal and Professional Project is gathered in one tab: CVs, application file, internship reports, mentor interviews, video pitch, mobility roadmap and presentation slides.</p></div>
-<a class="btn fill" href="#ppp">Open the PPP career project</a>
+<a class="btn fill" href="#ppp" data-mag>Open the PPP career project</a>
 </div></div>
 </section>
 
@@ -1048,7 +1054,7 @@ button.pin[data-p=tor] span{margin-bottom:-6px}}
 </div></div>
 <div class="band"><div class="wrap">
 <section class="sec" aria-labelledby="nxt"><h2 id="nxt">Next step</h2>
-<div class="jury"><div><h3>6-month engineering internship abroad</h3><p>During my gap year, between September 2027 and September 2028, in FPGA, PCB design or embedded software (C, C++, VHDL, Python).</p></div><a class="btn fill" href="mailto:tomhanriot@gmail.com">Email me</a></div>
+<div class="jury"><div><h3>6-month engineering internship abroad</h3><p>During my gap year, between September 2027 and September 2028, in FPGA, PCB design or embedded software (C, C++, VHDL, Python).</p></div><a class="btn fill" href="mailto:tomhanriot@gmail.com" data-mag>Email me</a></div>
 <h3 class="offh">Internships like the one I am looking for</h3>
 <p class="offi">Three 2026 offers I studied because they match my profile. They are now closed and the 2027 editions are not published yet, so I link to each company’s careers page.</p>
 <div class="unis offs">
@@ -1309,24 +1315,51 @@ ul+.pend,ol+.pend{margin-top:14px}
 .dvb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px;border-bottom:1px solid var(--rule)}
 .dvb b{margin-right:auto;font-size:var(--t2)}
 .dvb .btn{min-height:44px;padding:8px 14px;font-size:var(--t1)}
+@media(max-width:520px){.dvb b{flex:1 0 100%}}
+/* Download PDF: the pill squeezes into a bar that follows the real progress, then swells back with a check */
+.dl{position:relative;display:inline-grid;place-items:center;transition:border-color .16s ease,background-color .15s ease,color .15s ease}
+.dlt,.dlk{grid-area:1/1;display:inline-flex;align-items:center;gap:6px;transition:opacity .16s ease,transform .22s var(--ease)}
+.dlk{position:relative;color:var(--bg);opacity:0;transform:translateY(5px)}
+.dlk .ic{width:18px;height:18px;stroke-width:2.2}
+.dlp{position:absolute;inset:-1.5px;background:color-mix(in srgb,var(--acc) 22%,var(--bg));clip-path:inset(0 round 999px);opacity:0;forced-color-adjust:none;transition:clip-path .26s var(--ease),opacity .16s ease}
+.dlp i{position:absolute;inset:0;background:var(--acc);clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0 round 99px)}
+.dl:is(.go,.ok){border-color:transparent;background:none}
+.dl.go{cursor:progress}
+.dl:is(.go,.ok) .dlt{opacity:0;transform:scale(.96)}
+.dl:is(.go,.ok) .dlp{opacity:1}
+.dl.go .dlp{clip-path:inset(calc(50% - 5px) 0 round 999px)}
+.dl.ok .dlk{opacity:1;transform:none;transition-delay:.1s}
 .dvm{flex-basis:100%;font-size:var(--t1);color:var(--mut)}
 .dvm:empty{display:none}
 .dvp{flex:1;overflow:auto;background:light-dark(#e6ebe8,#1a2521);padding:14px}
-.dvp img{margin-inline:auto;width:100%;max-width:820px;background:#fff;box-shadow:0 2px 12px rgba(10,53,39,.2)}
-.dvp img+img{margin-top:14px}
+.dvp .pg{overflow:hidden;margin-inline:auto;width:100%;max-width:820px;background:#fff;box-shadow:0 2px 12px rgba(10,53,39,.2)}
+.dvp .pg+.pg{margin-top:14px}
+.dvp img{width:100%;height:100%}
 #dv.wide{width:min(1120px,96vw)}
-#dv.wide .dvp img{max-width:1080px}
+#dv.wide .dvp .pg{max-width:1080px}
 #dv [hidden]{display:none!important}
 .gal figure,.strip figure{margin:0;display:grid;gap:7px}
 .gal figcaption,.strip figcaption{font-size:var(--t1);line-height:1.35;color:var(--mut)}
 .ph{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--card);cursor:zoom-in}
 .ph img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform .3s ease}
-@media (hover:hover) and (pointer:fine){.ph:hover img{transform:scale(1.035)}}
+@media (hover:hover) and (pointer:fine){.ph:hover img{transform:scale(1.035)}
+/* loading: a blurred preview holds the place, the picture fades in over it */
+.pic{display:block;overflow:hidden}
+.tps .pic{border-radius:10px}
+.js .wait{position:relative}
+.js .wait::before{content:"";position:absolute;inset:-14px;background:var(--pv,none) center/cover no-repeat;filter:blur(8px)}
+.js .wait>img{position:relative;opacity:0}
+.js .wait.in>img{opacity:1;transition:opacity .4s ease-out}
+@media print{.js .wait>img{opacity:1}}}
 .ph:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #lb{padding:0;border:0;border-radius:14px;background:#0b1411;color:#e6eee9;max-width:96vw;max-height:96vh;max-height:96svh;min-width:min(340px,96vw);overflow:hidden}
 #lb[open]{display:block}
 #lb::backdrop{background:rgba(3,10,8,.88)}
-#lbI{display:block;margin-inline:auto;background:#16211d;object-fit:contain}
+.lbs{position:relative;overflow:hidden;margin-inline:auto;background:#16211d center/cover no-repeat}
+.lbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#lbT.soft{object-fit:cover;filter:blur(10px);transform:scale(1.08)}
+#lbI{transition:opacity .3s ease-out}
+#lbI.off{opacity:0;transition:none}
 .lbb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px}
 .lbb p{margin-right:auto;font-size:var(--t1)}
 .lbn{margin-left:8px;color:#9fb3a8;font-size:var(--t1);white-space:nowrap}
@@ -1386,7 +1419,7 @@ ul+.pend,ol+.pend{margin-top:14px}
 <h2 id="ctH">Contact</h2>
 <p class="hook">Hiring an engineering intern for six months between September 2027 and September 2028? E-mail is the quickest way to reach me.</p>
 <p class="addr" id="addr">tomhanriot@gmail.com</p>
-<div class="cbt"><a class="btn fill" href="mailto:tomhanriot@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Send an e-mail</a><button class="btn cp" type="button" data-copy="tomhanriot@gmail.com" aria-label="Copy address" aria-describedby="addr"><span class="cpi" aria-hidden="true"><svg class="ic i1"><use href="#i-copy"/></svg><svg class="ic i2"><use href="#i-check"/></svg></span><span class="cpl" aria-hidden="true"><span class="l1">Copy address</span><span class="l2">Copied</span></span></button><button class="btn" type="button" data-doc="cv-en">View my CV</button><a class="btn" href="https://www.linkedin.com/in/tom-hanriot-sauveur-a3a288382" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+<div class="cbt"><a class="btn fill" href="mailto:tomhanriot@gmail.com" data-mag><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Send an e-mail</a><button class="btn cp" type="button" data-copy="tomhanriot@gmail.com" aria-label="Copy address" aria-describedby="addr"><span class="cpi" aria-hidden="true"><svg class="ic i1"><use href="#i-copy"/></svg><svg class="ic i2"><use href="#i-check"/></svg></span><span class="cpl" aria-hidden="true"><span class="l1">Copy address</span><span class="l2">Copied</span></span></button><button class="btn" type="button" data-doc="cv-en">View my CV</button><a class="btn" href="https://www.linkedin.com/in/tom-hanriot-sauveur-a3a288382" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 <p class="sr" id="cpS" role="status"></p>
 <p class="alt">School e-mail: <a href="mailto:tom.hanriotsauveur@etu.toulouse-inp.fr">tom.hanriotsauveur@etu.toulouse-inp.fr</a></p>
 </section>
@@ -1405,7 +1438,7 @@ ul+.pend,ol+.pend{margin-top:14px}
 </div></footer>
 
 <dialog id="dv" aria-labelledby="dvT">
-<div class="dvb"><b id="dvT">Document</b><button class="btn" type="button" id="dvD" hidden>Download PDF</button><a class="btn" id="dvA" hidden>Download PDF</a><button class="btn" type="button" id="dvX">Close</button><p class="dvm" id="dvM" aria-live="polite"></p></div>
+<div class="dvb"><b id="dvT">Document</b><a class="btn dl" id="dvA" hidden><span class="dlt">Download PDF</span><span class="dlp" aria-hidden="true"><i></i></span><span class="dlk" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg>Downloaded</span></a><button class="btn" type="button" id="dvX">Close</button><p class="dvm" id="dvM" aria-live="polite"></p><p class="sr" id="dvS" role="status"></p></div>
 <div class="dvp" id="dvP"></div>
 </dialog>
 
@@ -1821,27 +1854,50 @@ ul+.pend,ol+.pend{margin-top:14px}
 </template>
 
 <dialog id="lb" aria-label="Photo viewer">
-<img id="lbI" alt="">
+<div class="lbs" id="lbS"><img id="lbT" alt="" aria-hidden="true"><img id="lbI" class="off" alt=""></div>
 <div class="lbb"><p><span id="lbC"></span><span class="lbn" id="lbN"></span></p><button class="btn lba" type="button" id="lbP" aria-label="Previous photo">←</button><button class="btn lba" type="button" id="lbF" aria-label="Next photo">→</button><button class="btn" type="button" id="lbX">Close</button></div>
 </dialog>
 
 <script>
+/* tiny blurred previews (18 px wide), shown while a photo or a page of a document loads */
+const PREVIEW=(()=>{const P={"freeride-powder":"UklGRpoAAABXRUJQVlA4II4AAABQBACdASoSABgAPzGOvliuqaYjqAgB0CYJQBkagIVY1tAKzu9uVEjLSFAAAM1lh22YSO3gtq7tv8n0fNqlLKSyxqR/XFS1SzAkTrXTNl2jfD3ZugWyd/dB+lybjJXFUkYQli8NebjY5ULMXLpO3HkyElwhGUdeJm2oOGdITUWx40W+ttGKCMIFmsIjAAAA","plagne-fresh-snow":"UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoSABgAPzGKulcuqSUjqAqp0CYJYwAALl35ft3dupl6xNwCtXvIAAD6Sma70XRY5vRdXEd5nDtnVb2FB66kTaqn/Vo34+g8PKYVyL/8hIlYRYpOTtDfAB/z9rgNrQMQxYiaecSl/l3TUSNoxkyQWewfjixU9/IalMntDUv2E9UwXbhLrmKGYhoAAAA=","plagne-powder":"UklGRo4AAABXRUJQVlA4IIIAAADQBACdASoSABgAPzGOvFiuqSWjqAgB0CYJQAXf+AeduJoBND92EaQGMOoYz73AAAD6vUJPdliaJX+iElENHaNkqOdn/nau3l/pBZvEkpS9L/1nAr3/a4C1osHYxaMY722qxkSHf0op4WU7wtP3LRIZJPMjvlDfmRPpjdeARuAuRgAA","plagne-residences":"UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoSABgAPzGCuFKuqKWisAgB0CYJZQDLLCHU4J/SrecVvmoAq5haUAD8SfOw01RBg+tpucL7zehrpT6j7mHZbTExtGwJYIYX+FpWpcdQR5rINEZFw+rBqG3QOWqrddCV8BJRPvLkIq/xv5+CLzZykgAA","plagne-scouting-team":"UklGRowAAABXRUJQVlA4IIAAAACwBACdASoSABgAPzGEuFKuqKWisAgB0CYJYgAAWct5t9tzYqjX+AL3YsxyAx1AAP6dfN+AUcFd2mZcWZncD8/7pP0QnQL+kuiVfygmzGdjp8JSROJ2SAbVZw2O/49zTKVLjtDPl9dL+oy0Yd/2SbI3Iik0+gJP9XZbMCZXV41AAA==","plagne-view":"UklGRngAAABXRUJQVlA4IGwAAADQBACdASoSABgAPzGKu1auqSWjqAqp0CYJQBllgV5vEKhCYqiOw5Ltrb6FZ4INAADWheD3opWyeI96tNfTohYKtfz5TNJoOjZPmY82lXnlf+FcUYXcQdud8ZqLKQd0fh6KgrP40AVp9IAAAAA=","skiteam-team":"UklGRpYAAABXRUJQVlA4IIoAAABwBACdASoYAA4APzGAt1KuqCUisAgB0CYJaACdH8ADAq4JbpSkKyG1n9OKAAD8fz1HAXO0wXvC0GF8k4sRJcBTyB8ZIplcv5B58A79Q+svFIahZgFMPXKX1n4QaoVDaMv6Jj8wsZlM4ssiUlZaJujoYHxAWJugRCM+p+bAdl76qHiAJpknhO1IAAA=","rig-load-cell":"UklGRpIAAABXRUJQVlA4IIYAAADQBACdASoSABIAPzGQv1iuqaajqAgB0CYJYwC+SBI7jXiKxJUVqquXbGcCaFJ5AAD5CMc/kZvL3xcFhgFZ1N78w65axlhvNliWA3yFbhJC+loufFK5qEjTApJ1yrTyQD1iCeYEtBwRHtMNG87YdtqnA6qtkzRkjk4BLqulFkz1cxBRAY4AAA==","rig-platform":"UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoSABIAPzGOvViuqSYjqAgB0CYJZgDDNAbSeguSGszqlUCXbaAA/BdYUw9We7FsYyMpdeNlswnoupfPx1Afl7fJYSZU3l9Aud7064s6tvwMMURSXR9syIwmL/9r6exafnTS0yllntk9DfckjKOEJS1UGP1knjDfBsWUpR6ugeRAAA==","rig-torso":"UklGRogAAABXRUJQVlA4IHwAAADQBACdASoSABIAPzGIt1WuqSUjKA1R0CYJYwC/WJPBcxsFM0rf6xuRvjReQo848AD+n0HbDy/cfZOo4xS3+IxsG70jIS39n1VBehLJvJo7OVgarToilXe+rrf6oaqZeW9iqXVXGIExa2gCJJG6FnMq3EH3kx6akmgAAAAA","como-brunate-night":"UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoSABgAPzGCt1MuqKUisAgB0CYJY2fkU0AVFR2+F7GuimVAAP7s1Pf4jl4/uM2XdeRGNOjTLGcBS47Z8q0asybEAkIUfrw/uXPExlmGtKl3uf3ywMnU1SE3YW0R/BOuYMIxRz8EpAAAAA==","como-lake-gate":"UklGRowAAABXRUJQVlA4IIAAAADQBACdASoSABgAPzGOvliuqaYjqAgB0CYJZQDDrA0HyQex02P99jG1uhgcM9QoAAD+wkpyWekB91WR67KwcSM5/L7OxNRa8/XBVSFa4Gsubwzbfj4PTOCFTZKxujOuuxgbzfFhbBamlVQBjnIO33HF5oDV+foEqpTuscn8LtcAAA==","london-tower-bridge":"UklGRoAAAABXRUJQVlA4IHQAAACwBACdASoSABgAPzGMulcuqSUjqAqp0CYJZwC/OBEP/Dw6uXJK+uB7J/kOTaAAAP7S8IMQXHeig/zdOnM9yAz/zyXHRbUhzNWhPP83S4JmwGvuK2qE4UI7Kex6qnje6EQ13FWmDbA8/ptPyr6TA8FT8oQeAA==","kyoto-garden":"UklGRpYAAABXRUJQVlA4IIoAAACQBACdASoSABgAPzGOvVkuqaYjqAgB0CYJYwDA3AoAB6L1Tgiit8V7t8/3WQAA/q9z5kxsLAj8b23r+nOlo6xFKwW5p8h/yfyfL/cbv/3BLeGNBHelB4AUIwlDex/jSrP3PQWfaFiBC0ty6Y9frz6QE9Rq8k7yDbbuzXQLqEuFWlAIhBG6LmgAAAA=","kyoto-ginkakuji":"UklGRpwAAABXRUJQVlA4IJAAAAAQBQCdASoSABgAPzGOuVeuqaUjqAqp0CYJYwDM+4AAOoCgcV78CSqP9Ot185aLzYaQAP57eczqb5/f6wEhB/oM+8SJYxCyPoPIuFjYx4iNlL3RUZleEEa9dwZzs8SMmk1dz5GsXFquBSnerkIEMlOf9Naz56F1+BJQseH+wKD4hygUyNRCAZtGK+bBvg1QAAA=","kyoto-kurama-tengu":"UklGRoQAAABXRUJQVlA4IHgAAADwBACdASoSABgAPzGOvliuqaYjqAgB0CYJQBibtaAGH94rw0orSu2dr6djyl1r4AAAyf5RuPDC0UvBrDj7wet87HhU0NQi008+0bhKHbtRMNrGpgoKFwD8G3SR7TQE5KYda0L1qmGuCkD+YNQMhCfX0gyOB4QAAAA=","kyoto-kuramadera":"UklGRoYAAABXRUJQVlA4IHoAAADwBACdASoSABgAPzGQv1iuqaajqAgB0CYJYwC2yAztuO4FqwtvdtJ3ftvS04lAtgAA/peYpKWOqM7974kDSLluRIgLDgQfghLPtf4t/gy7/Im9ioJQIjiKXx0461fRYKOW4BpSfX8Jg65jtkdAWvdUCNS11Ng/C0AAAA==","kyoto-temple":"UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoSABgAPzGKvVauqSajqAqp0CYJYwDE2Av6lEYDwy130flnxC9eWAAA9oUPmpkoTdDTmypguS1u7tsQHuXgD3PRDCI/RCLcqv2C7boMz0hixZtF9sVjj5QnqBuzlNCy5GCK/jMpi63KgOU6s1nTSABpuucGcD8yU+1/egAA","london-city-skyline":"UklGRowAAABXRUJQVlA4IIAAAACwBACdASoSABgAPzGMuVeuqSUjqAqp0CYJZwDG9A69kPDuxYQqBG09qTLHof0AAP7fviPNkeh3Dce4tNcuAwx3waDFL/UxBJMkH/VcJD+JWjgIHHtzBXeY/c5U3R8mj3p3c+2q+5fqwaD8YxTHXFG2TkbDZ7+qNHkeFgy++8gAAA==","london-shard":"UklGRm4AAABXRUJQVlA4IGIAAACQBACdASoSABgAPzGEulWuqCWjMBgIAdAmCWUswANkAEjPoGF4bFW/W9vbOOAA/uc1EM6iczHNU9LZEb+ClT8u3FDyXKOoY77vdW3EpwT5e3XWr/CekH66nDKLqpiuLrYAAA==","lugano-san-salvatore":"UklGRn4AAABXRUJQVlA4IHIAAADQBACdASoSABgAPzGEtlMuqKUisAgB0CYJZgCxHt8DTcQ6w7wcC4xpwN3F+tb0AAD9EVkmsOpOpK5U1q43Rkl3+W8Tv1lJKwPE/PaIZoT7xR9DPCh7tD0x4R/JKUnjrxa/a5tuh6JEEcxE36FgmGgAAAA=","milan-castello-sforzesco":"UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoSABgAPzGIvFauqKYjqAqp0CYJYwC/OAuTjj0GwqZaCU4AAP3Oefx0R3jnS1mvjJ6w/PiTKi8Wiw/90Ae4oX33omgJlbotZqENiI2moGcy/CiIlAyOXMmDfsm4+i6jb9d92rbhd4OTrXhlQ2grFsIAAAA=","milan-galleria":"UklGRpAAAABXRUJQVlA4IIQAAADwBACdASoSABgAPzGMulcuqSUjqAqp0CYJYwC3uAl4KEeBOYxwwOoDEl55eShmGAAA+jkGfcZ+5x3EFDwKTSkUunmSrheIz7z8Aeq+uj+DTYxIi6H/37E3YZ/8RB8wHCWYFd1eNz7FAmHEh5kFUI4V6IMaMfsqNGFxH6+659z3N0CgAAA=","milan-piazza-mercanti":"UklGRpwAAABXRUJQVlA4IJAAAADQBACdASoSABgAPzGMuFeuqSSjqAqp0CYJZACzgAx5kz69khzE7KtDysV0Stp8AAD+UdTigK2mSIU2Nj5pTg6rRk+CZNCRVXLNzUm8E4gaJ2pvwuDWkRcRI50nnCKujxyyiSRzmILn+5c2mAwlNDTAWF0WatIGV6esNk2kqpxpbVCFIjjjDfM0V56qDNm+UAA=","nara-building":"UklGRpgAAABXRUJQVlA4IIwAAAAQBQCdASoSABgAPzGGuVUuqKWjMBgIAdAmCWgAsR+DugBePzEghglckHlyne87vF1AAPcEgX6xdupoYOicXaLWH5ePCzttJi3kYHSjK8F72aa74gmC1+JpJERJmT+X8d4dyU/flmd3UwEWFyuX6yRlklD0RN1xKn0BCtguEg31CKukzC8aCVX+cYAAAA==","nara-deer":"UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoSABgAPzGIvFauqKYjqAqp0CYJZAC7AA9WgDGZ6KNLyQbdx2k4AP58Y/LAUaIXWWDpYhw4GhsgFMoysoB7rClb+B7gc5T7BSuWuvkzDWGTYVLgsjfUfIxbuUroetagEVrK6GuytATKsvV0kuMMP/y5DOu9dVT+2FG2mk06+iAAAA==","nyc-avenue":"UklGRpYAAABXRUJQVlA4IIoAAAAwBQCdASoSABgAPzF6tlOupySisBgMAdAmCWMAxNgLWoaiKXQ/9gy9/gzzbtXbfHMDYAD7he822Iuy959g7lojSOnR/UXUdsaYEIFZsRiobRijhKmwVGlwuATHiP/TY+dHZO+Wr1uE3AbPB5mdSZGK9bz/YivlV6E80aRLWj53ZPChpCGqRwMAAAA=","nyc-empire-state":"UklGRl4AAABXRUJQVlA4IFIAAABQAwCdASoSABgAPzF+tFKup6SisAgB0CYJYgCw7Abqh4W+gAD51oXW6yrt4ElasUN4T64Wywtce3KCcWOyDC5fb1jU0ONZd6wVXXxghQQYQAAA","nyc-grand-central":"UklGRpYAAABXRUJQVlA4IIoAAACQBQCdASoSABgAPzF+ulYupyWjsBgIAdAmCWYAnTMvwYG1G3tIXh8UVY8TOpEUEGKkiaW7AADzlhwz1Vp2f8ZjI1LZfXOrWHI70y0zR7wU5iCF631MyrBk27SP7BZVTnRHIim38TUNG0s3zQfX7IP+OqtXhpJH8/hChGD7dgmOihMUTWt1i5WPQAA=","nyc-manhattan-bridge":"UklGRpYAAABXRUJQVlA4IIoAAACwBACdASoSABgAPzGQvliuqaYjqAgB0CYJZAAAEV5veqG7AyhPovXdqa9Gh6LAAN1nb6vgKo9P/fx8363aRXJV8AXm+hWmLLO/3Rw5j/SXEHqAs18lJChzWnj1n33u9UGPMoMKq7M/J9Q4SsoerKFKgqMAKUG3FeWabuN1YLk0gOQ3GtYzkzKgAAA=","nyc-vessel":"UklGRowAAABXRUJQVlA4IIAAAADwBACdASoSABgAPzGKv1YuqScjqAqp0CYJZgCzgA33eVoKsdeJDUqzf7SexnR2vYYA9pZD+NxFd3i9GnK73sNwI10gWFl+6T07fsvcU8k+9LbNVM7aHC9PKH1d5r8uCAOGCgr6OoYeB8bx6bDL1VmSSvqswCZGq9eVXB4ypgAAAA==","osaka-castle":"UklGRnwAAABXRUJQVlA4IHAAAADQBACdASoSABgAPzGCvFYuqCYjsBgIAdAmCWMAuwAQ7+D7b9przXgC/GigBTHnAAD9zF1pRHyx6v4RqHT/3I1j0NmxBt2FyxcnL077/XiGeLL5CCWOHpSo+95JLz2eUuG3jyCU6fWZvAefNI5OgAAA","oxford-balliol":"UklGRpgAAABXRUJQVlA4IIwAAACQBACdASoSABgAPzGOvliuqaYjqAgB0CYJQAAE2vmJNFLG5oIRyI/TwJw6QAAA+p3mddZQdLBTd+ecQHtmrgZx87zWPxp7/iH4qIgmcfKQi4Z9yElmmWqt/Mr3u5zia7555gvUkguw4USMVAfZs4/thf92NcY3c60mNNioPGwLnn6E8zLwO4ldZxAgAA==","oxford-duke-humfrey-1":"UklGRqAAAABXRUJQVlA4IJQAAACwBACdASoSABgAPzGKvVauqSajqAqp0CYJZACB4QROjZf/l3+dxVaUgR0z5SwAAP6i0Nq9GuuhWS2gvLffAASCOfJiY0Lc+CJWC90jynFDtdmlBxe111DTD+bjz7N8k3yF9RjB4YMn4jxedCeeersMJdK6GHvsx7nSmBk2Dav87176L/PdzN9l5DqrrVJNleyGGMAA","oxford-duke-humfrey-2":"UklGRowAAABXRUJQVlA4IIAAAACwBACdASoSABgAPzGMulcuqSUjqAqp0CYJQAAEbhm9dU0KSCFPp+1jz3V+YaagAP6mkKEgrE9VmMMGEhtU/YQM/PquZtJe1XOkeRN6oWFiIwE9Z/Yw4/xBbhXJIXvIWrWvTugK7VacKKTZqRpvzHsjdsdYuE4LQCRa0NB+PhJQAA==","tokyo-shibuya-crossing":"UklGRpwAAABXRUJQVlA4IJAAAABQBACdASoSABgAPzGMvFauqSWjqAqp0CYJZQDOOBENOAHhgV3RcuM8DekAAP7Y0RzYXQUdTtKYgSCv0/LP898DNNPk8fQnAvgIXhGbwpfAeKvEHhW246NLDQypfK0L918s+f3i2Fn363ewLTbf+aqv2DCPE8DXHrNKXBBzNqGL2h6aAyk9nBjtEwpv+zuwAAA=","tokyo-shibuya-night":"UklGRmwAAABXRUJQVlA4IGAAAADwBACdASoSABgAPyl8tFKuJ6Uit/VYAcAlCWUAyrRFX7VWEPn69N4Bq9otJz9jgAAA/uvLlJtZ9eON3Ixd2kWDB/Lqmbq0xtVZkjBUTltJnZGUfUAcmDphaltyH0MgAAA=","tokyo-ueno-lotus":"UklGRoYAAABXRUJQVlA4IHoAAAAwBQCdASoSABgAPzGIslMuqaQisBgMAdAmCWoAsR9CwOQfMLZhb7pezRLlgDpw87q9TAD27KQHf1qbT4o0Y1ExfCej4grk5R9QA52EFfHYI6WB1eLiL60NsAXAOyspwwZJV62/DzgIDvSDIJTvPPl+ozBSWID8JEoAAA==","tokyo-ueno-pagoda":"UklGRowAAABXRUJQVlA4IIAAAACQBACdASoSABgAPzGOvliuqaYjqAgB0CYJQBYdgPqfpm8ILuAycXZlozdrHAAA9wQayK2DSap4nof90nbzHGusOS9afmIqNte7TGmYquZVzKy/RdqRWeVGHEJ0n7LgB/sR16Qe5rgH7Nm8JCPpO4+MVqyJHpQBTQIwKTB3QUAAAA==","windsor-guards":"UklGRpwAAABXRUJQVlA4IJAAAADwBACdASoSABgAPzGQv1iuqaajqAgB0CYJZgDH5BEdpztZnJwGYylXdO56kJBgI4gA/fj9wea/4jEqoOZHhZWshjmjH2S/0EcX8bxNgO12YAZsfPH3/bs0be9CVSZW9KOfyAZpEw7uZItWC8ggZcWeFJeuX2pNVwPCHt72HyzPUsyuF+HwfVTq74CTuAYqAAA=","ad-1":"UklGRjYAAABXRUJQVlA4ICoAAADQAgCdASoYABEAPzGOvViuqSYlKAgB0CYJaQAAPaOgAP7u7crQjGpugAA=","ad-2":"UklGRjgAAABXRUJQVlA4ICwAAADQAgCdASoYABEAPzGQwFkuqaalKAgB0CYJaQAAPaOgAP7uwzYmYKJ+wAAAAA==","ad-3":"UklGRjgAAABXRUJQVlA4ICwAAADQAgCdASoYABEAPzGQv1iuqaajqAgB0CYJaQAAPaOgAP7uwaRX81EObEAAAA==","ad-4":"UklGRjgAAABXRUJQVlA4ICwAAADwAgCdASoYABEAPzGGuFUuqSwjKA1R0CYJaQAAPB4JAAD+7pKulFltP/wAAA==","ad-5":"UklGRjYAAABXRUJQVlA4ICoAAADQAgCdASoYABEAPzGQv1kuqaajqAgB0CYJaQAAPaOgAP7vGsP2TVkzgAA=","cert-castor-2017":"UklGRkwAAABXRUJQVlA4IEAAAADQAwCdASoYABEAPzGIt1UuqKUjKA1R0CYJZwAAKdo9CokkaETNrgAA/scnEzlMP0nCKOqMlbl347XoCmJgAAAA","cert-castor-2019":"UklGRkQAAABXRUJQVlA4IDgAAADwAgCdASoYABEAPzGKvlYuqSajqAqp0CYJZwAAOsg2AAD+7pXi1n3+fCAdVqDqMO4+rKd8YF1AAA==","cert-japan":"UklGRkIAAABXRUJQVlA4IDYAAADwAgCdASoSABkAPzGKvVauqSajqAqp0CYJZwAAPlQ2AAD+7pXmpm/fPcsT67JmXOPs44QAAAA=","cert-psc1":"UklGRkIAAABXRUJQVlA4IDYAAABQAwCdASoYABEAPzGMulcuqSUjqAqp0CYJaQAAKWNxP9eBNAD+tpzobjB32xaCJk7MhKE96AA=","cert-snu":"UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoYABEAPzGIuVMuqaWisAgB0CYJagC/atDDTpXrY2zgQIAA/mpius2lNaBMM26s4TKNieTLktjmeBRY5WemJF8CVgcOB+Gb8qlTckyzvzhnfJy7/P7+UX8ou1zT/dB/ZxDqZEUgbOxRjQAA","cv-en":"UklGRkoAAABXRUJQVlA4ID4AAADQAwCdASoSABkAPzGGs1KuqaQisBgMAdAmCWkAAC51UwJkRPIADcAA/t8axl3fWipkOMYhL3a4U2hqlwAAAA==","cv-fr":"UklGRkwAAABXRUJQVlA4IEAAAACwAwCdASoSABkAPzGEuFUuqCUjMBgIAdAmCWkAAC50WwOoJVaFAAD+3xrGXd9agVR/1nvlBU/yUSiTbpjYngAA","int-daudet-1":"UklGRkIAAABXRUJQVlA4IDYAAABQAwCdASoSABkAPzGIu1UuqSYjMBgIAdAmCWkAAD44PKTlcAD+7i4MPKAEanpRjI9W754AAAA=","int-daudet-2":"UklGRjYAAABXRUJQVlA4ICoAAADQAgCdASoSABkAPzGQv1iuqaajqAgB0CYJaQAAPaOgAP7u8PzaLNUAAAA=","lm-en":"UklGRkYAAABXRUJQVlA4IDoAAAAwAwCdASoSABkAPzGKvVauqSajqAqp0CYJaQAAPlEEt+XAAP7uOIRj99vntcbwcqykFLTnuU+U6AAA","lm-fr":"UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoSABkAPzGOuFeuqaSjqAqp0CYJaQAAPlEj8iMdAAD+7jAx5Sr6+dM8/GRYmnkP1RcgAAAA","rep-easii-1":"UklGRkIAAABXRUJQVlA4IDYAAADwAgCdASoSABkAPzGMulcuqSUjqAqp0CYJaQAAPlRrgAD+7myCHaMbOnf8aCe45M6ExjAAAAA=","rep-easii-2":"UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoSABkAPzGOvViuqaYjqAgB0CYJaWtPABu2xAAA/u5gr2sOeSl1aLWMJCdXX6AAAAA=","rep-japan-1":"UklGRj4AAABXRUJQVlA4IDIAAADwAgCdASoSABkAPzGQv1kuqaajqAgB0CYJaQAAPaUIAAD+7mvwCubfCX3txWWZTawAAA==","rep-japan-2":"UklGRjgAAABXRUJQVlA4ICwAAADQAgCdASoSABkAPzGQvlkuqaYjqAgB0CYJaQAAPaOgAP7uxOkqSCPAAAAAAA=="};return src=>{const k=src.split("/").pop().replace(/\.\w+$/,"");return P[k]?`url("data:image/webp;base64,${P[k]}")`:"none";};})();
 {
-const DOCS={"cv-en":{t:"CV in English",pages:["docs/cv-en.jpg"],pdf:"docs/CV_Tom_Hanriot-Sauveur_EN.pdf"},"cv-fr":{t:"CV in French",pages:["docs/cv-fr.jpg"],pdf:"docs/CV_Tom_Hanriot-Sauveur_FR.pdf"},"ad":{t:"Job ad: Qualcomm, Cork",pages:["docs/ad-1.jpg","docs/ad-2.jpg","docs/ad-3.jpg","docs/ad-4.jpg","docs/ad-5.jpg"],pdf:"docs/Offre_Qualcomm_Cork_stage_2027.pdf",wide:true},"lm-fr":{t:"Cover letter in French",pages:["docs/lm-fr.jpg"],pdf:"docs/Lettre_motivation_Tom_Hanriot-Sauveur_FR.pdf"},"lm-en":{t:"Cover letter in English",pages:["docs/lm-en.jpg"],pdf:"docs/Cover_letter_Tom_Hanriot-Sauveur_EN.pdf"},"rep-easii":{t:"Internship report: EASii IC",pages:["docs/rep-easii-1.jpg","docs/rep-easii-2.jpg"],pdf:"docs/Internship_report_EASii_IC_2026.pdf"},"rep-japan":{t:"Internship report: Japan",pages:["docs/rep-japan-1.jpg","docs/rep-japan-2.jpg"],pdf:"docs/Internship_report_Japan_2026.pdf"},"int-daudet":{t:"Interview with Laetitia Daudet",pages:["docs/int-daudet-1.jpg","docs/int-daudet-2.jpg"],pdf:"docs/Interview_Laetitia_Daudet_2026.pdf"},"cert-japan":{t:"Certificate: Japan, 2026",pages:["docs/cert-japan.jpg"],pdf:"docs/Certificate_Japan_2026.pdf"},"cert-snu":{t:"Certificate: National Universal Service, 2021",pages:["docs/cert-snu.jpg"],pdf:"docs/Certificate_SNU_2021.pdf",wide:true},"cert-psc1":{t:"Certificate: PSC1 first aid, 2021",pages:["docs/cert-psc1.jpg"],pdf:"docs/Certificate_PSC1_2021.pdf",wide:true},"cert-castor":{t:"Certificates: Castor computing contest, 2017 and 2019",pages:["docs/cert-castor-2017.jpg","docs/cert-castor-2019.jpg"],pdf:"docs/Certificates_Castor_2017_2019.pdf",wide:true}};
+/* the picture fades in over its preview once it is decoded; if it fails, its description shows. Without this script, pictures load as usual */
+const wrap=im=>{let p=im.parentElement;if(!p.matches(".ph")){p=document.createElement("span");p.className="pic";im.replaceWith(p);p.append(im);}p.style.setProperty("--pv",PREVIEW(im.getAttribute("src")));p.classList.add("wait");};
+document.querySelectorAll(".ph>img").forEach(im=>{if(!(im.complete&&im.naturalWidth))wrap(im);});
+document.querySelectorAll('template[id^="cs-"]').forEach(t=>t.content.querySelectorAll("figure>img").forEach(wrap));
+const seen=e=>{const im=e.target,p=im.parentElement;if(im.tagName!=="IMG"||!p||!p.classList.contains("wait"))return;const go=()=>{p.classList.add("in");setTimeout(()=>p.classList.remove("wait","in"),460);};if(e.type==="error"||!im.decode)go();else im.decode().then(go,go);};
+document.addEventListener("load",seen,true);document.addEventListener("error",seen,true);
+}
+</script>
+<script>
+{
+const DOCS={"cv-en":{t:"CV in English",pages:["docs/cv-en.jpg"],size:[[1241,1754]],pdf:"docs/CV_Tom_Hanriot-Sauveur_EN.pdf"},"cv-fr":{t:"CV in French",pages:["docs/cv-fr.jpg"],size:[[1241,1754]],pdf:"docs/CV_Tom_Hanriot-Sauveur_FR.pdf"},"ad":{t:"Job ad: Qualcomm, Cork",pages:["docs/ad-1.jpg","docs/ad-2.jpg","docs/ad-3.jpg","docs/ad-4.jpg","docs/ad-5.jpg"],size:[[1404,992],[1404,992],[1404,992],[1404,992],[1404,992]],pdf:"docs/Offre_Qualcomm_Cork_stage_2027.pdf",wide:true},"lm-fr":{t:"Cover letter in French",pages:["docs/lm-fr.jpg"],size:[[1241,1754]],pdf:"docs/Lettre_motivation_Tom_Hanriot-Sauveur_FR.pdf"},"lm-en":{t:"Cover letter in English",pages:["docs/lm-en.jpg"],size:[[1241,1754]],pdf:"docs/Cover_letter_Tom_Hanriot-Sauveur_EN.pdf"},"rep-easii":{t:"Internship report: EASii IC",pages:["docs/rep-easii-1.jpg","docs/rep-easii-2.jpg"],size:[[1240,1754],[1240,1754]],pdf:"docs/Internship_report_EASii_IC_2026.pdf"},"rep-japan":{t:"Internship report: Japan",pages:["docs/rep-japan-1.jpg","docs/rep-japan-2.jpg"],size:[[1240,1754],[1240,1754]],pdf:"docs/Internship_report_Japan_2026.pdf"},"int-daudet":{t:"Interview with Laetitia Daudet",pages:["docs/int-daudet-1.jpg","docs/int-daudet-2.jpg"],size:[[1240,1754],[1240,1754]],pdf:"docs/Interview_Laetitia_Daudet_2026.pdf"},"cert-japan":{t:"Certificate: Japan, 2026",pages:["docs/cert-japan.jpg"],size:[[1240,1755]],pdf:"docs/Certificate_Japan_2026.pdf"},"cert-snu":{t:"Certificate: National Universal Service, 2021",pages:["docs/cert-snu.jpg"],size:[[1486,1051]],pdf:"docs/Certificate_SNU_2021.pdf",wide:true},"cert-psc1":{t:"Certificate: PSC1 first aid, 2021",pages:["docs/cert-psc1.jpg"],size:[[1600,1117]],pdf:"docs/Certificate_PSC1_2021.pdf",wide:true},"cert-castor":{t:"Certificates: Castor computing contest, 2017 and 2019",pages:["docs/cert-castor-2017.jpg","docs/cert-castor-2019.jpg"],size:[[1600,1117],[1600,1117]],pdf:"docs/Certificates_Castor_2017_2019.pdf",wide:true}};
 const $=id=>document.getElementById(id);
-const dv=$("dv"),dvT=$("dvT"),dvP=$("dvP"),dvD=$("dvD"),dvA=$("dvA"),dvX=$("dvX"),dvM=$("dvM");
+const dv=$("dv"),dvT=$("dvT"),dvP=$("dvP"),dvA=$("dvA"),dvX=$("dvX"),dvM=$("dvM"),dvS=$("dvS"),dvB=dvA.querySelector(".dlp i");
 const inClaude=!!(window.claude&&typeof window.claude.use==="function");
 let cur=null,DL=null;
 dv.docs=DOCS;
 const fname=p=>p.split("/").pop();
-function sync(){dvD.hidden=!(DL&&cur);dvA.hidden=inClaude||!cur;if(cur&&!inClaude){dvA.href=cur.pdf;dvA.setAttribute("download",fname(cur.pdf));}}
+/* the button shows the state of the document on screen: idle, on its way (go) or done (ok) */
+const draw=()=>{const r=cur&&cur.run,s=r?r.s:"";dvA.classList.toggle("go",s==="go");dvA.classList.toggle("ok",s==="ok");dvA.setAttribute("aria-busy",String(s==="go"));dvB.style.setProperty("--p",r?r.p.toFixed(3):0);};
+function sync(){dvA.hidden=!cur||inClaude&&!DL;if(cur){dvA.href=cur.pdf;dvA.setAttribute("download",fname(cur.pdf));}draw();}
 if(inClaude){try{Promise.resolve(window.claude.use("downloads")).then(d=>{DL=d||null;sync();},()=>{});}catch(e){}}
-function openDoc(k){cur=DOCS[k];if(!cur)return;dvT.textContent=cur.t;dv.classList.toggle("wide",!!cur.wide);dvP.replaceChildren(...cur.pages.map((src,i)=>{const im=new Image();im.src=src;im.alt=cur.t+", page "+(i+1)+" of "+cur.pages.length;return im;}));dvP.scrollTop=0;dvM.textContent="";sync();if(typeof dv.showModal==="function")dv.showModal();else dv.setAttribute("open","");}
+function openDoc(k){cur=DOCS[k];if(!cur)return;dvT.textContent=cur.t;dv.classList.toggle("wide",!!cur.wide);dvP.replaceChildren(...cur.pages.map((src,i)=>{const pg=document.createElement("div"),im=new Image(),[w,h]=cur.size[i];pg.className="pg wait";pg.style.aspectRatio=w+"/"+h;pg.style.setProperty("--pv",PREVIEW(src));im.width=w;im.height=h;im.alt=cur.t+", page "+(i+1)+" of "+cur.pages.length;im.src=src;pg.append(im);return pg;}));dvP.scrollTop=0;dvM.textContent="";sync();if(typeof dv.showModal==="function")dv.showModal();else dv.setAttribute("open","");}
 function closeDoc(){if(typeof dv.close==="function")dv.close();else dv.removeAttribute("open");}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-doc]");if(b){e.preventDefault();openDoc(b.dataset.doc);}});
 dvX.addEventListener("click",closeDoc);
 dv.addEventListener("click",e=>{if(e.target===dv)closeDoc();});
-dvD.addEventListener("click",async()=>{if(!DL||!cur)return;dvM.textContent="Preparing the file…";try{const blob=await (await fetch(cur.pdf)).blob();await DL.save({filename:fname(cur.pdf),data:blob});dvM.textContent="";}catch(err){dvM.textContent=err&&err.code==="declined"?"":"Download is not available here; the preview shows the whole document.";}});
+const native=doc=>{const a=document.createElement("a");a.href=doc.pdf;a.download=fname(doc.pdf);a.hidden=true;document.body.append(a);a.click();a.remove();};
+/* reads the file while the bar follows; the bar is never ahead of what has arrived, and lasts long enough to be seen */
+const read=async(doc,r)=>{const res=await fetch(doc.pdf);if(!res.ok)throw new Error("HTTP "+res.status);const all=+res.headers.get("content-length")||0,zip=res.headers.get("content-encoding");if(!res.body||!res.body.getReader){const b=await res.blob();r.real=1;return b;}
+const rd=res.body.getReader(),parts=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(all&&!zip)r.real=Math.min(got/all,1);}r.real=1;return new Blob(parts,{type:"application/pdf"});};
+const download=async doc=>{const r=doc.run={s:"go",p:0,real:0},t0=performance.now();dvM.textContent="";dvS.textContent="Downloading "+doc.t;
+const full=new Promise(ok=>{const step=()=>{if(doc.run!==r)return ok();const goal=Math.min(r.real,(performance.now()-t0)/700);r.p+=(goal-r.p)*.3;if(goal>=1&&r.p>.985){r.p=1;ok();}else requestAnimationFrame(step);if(cur===doc)draw();};if(document.hidden)ok();else requestAnimationFrame(step);});
+draw();try{const file=await read(doc,r);await full;if(inClaude)await DL.save({filename:fname(doc.pdf),data:file});else native(doc);r.p=1;r.s="ok";draw();dvS.textContent=doc.t+": downloaded";await new Promise(z=>setTimeout(z,1700));}
+catch(err){if(!inClaude)native(doc);else if(!(err&&err.code==="declined"))dvM.textContent="Download is not available here; the preview shows the whole document.";dvS.textContent="";}
+if(doc.run===r)doc.run=null;draw();};
+dvA.addEventListener("click",e=>{if(!cur||!window.fetch||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(!cur.run)download(cur);});
 const total=document.querySelectorAll(".doc").length,ready=document.querySelectorAll('.doc[data-st="ok"]').length;
 if(total)$("ready").textContent=ready+" / "+total;
 }
@@ -1930,20 +1986,27 @@ if("ResizeObserver" in window)new ResizeObserver(upd).observe(gal);
 upd();
 });
 const $=id=>document.getElementById(id);
-const lb=$("lb"),lbI=$("lbI"),lbC=$("lbC"),lbN=$("lbN"),lbP=$("lbP"),lbF=$("lbF"),lbX=$("lbX"),bar=lb.querySelector(".lbb");
-let set=[],idx=0,opener=null,tx=null;
-const fit=()=>{const it=set[idx];if(!it)return;const mw=Math.min(innerWidth*.96,1400),mh=innerHeight*.96-(bar.offsetHeight||60);const r=Math.min(mw/it.w,mh/it.h,1);lbI.style.width=Math.round(it.w*r)+"px";lbI.style.height=Math.round(it.h*r)+"px";};
-const show=i=>{idx=(i+set.length)%set.length;const it=set[idx];lbI.src=it.thumb;lbI.alt=it.alt;lbC.textContent=it.cap;lbN.textContent=set.length>1?(idx+1)+" / "+set.length:"";lbP.hidden=lbF.hidden=set.length<2;fit();const pre=new Image();pre.onload=()=>{if(set[idx]===it&&lb.open)lbI.src=it.full;};pre.src=it.full;};
+const lb=$("lb"),lbS=$("lbS"),lbT=$("lbT"),lbI=$("lbI"),lbC=$("lbC"),lbN=$("lbN"),lbP=$("lbP"),lbF=$("lbF"),lbX=$("lbX"),bar=lb.querySelector(".lbb");
+let set=[],idx=0,opener=null,tx=null,turn=0;
+const fit=()=>{const it=set[idx];if(!it)return;const mw=Math.min(innerWidth*.96,1400),mh=innerHeight*.96-(bar.offsetHeight||60);const r=Math.min(mw/it.w,mh/it.h,1);lbS.style.width=Math.round(it.w*r)+"px";lbS.style.height=Math.round(it.h*r)+"px";};
+const decoded=src=>{const im=new Image();im.src=src;return im.decode?im.decode():new Promise((ok,no)=>{im.onload=ok;im.onerror=no;});};
+/* the old photo stays until the thumbnail of the new one is ready, then the large photo fades in over it; a late answer is ignored */
+const show=async(i,step=1)=>{idx=(i+set.length)%set.length;const it=set[idx],my=++turn,late=()=>my!==turn||!lb.open;lbC.textContent=it.cap;lbN.textContent=set.length>1?(idx+1)+" / "+set.length:"";lbP.hidden=lbF.hidden=set.length<2;if(!lbT.getAttribute("src")){lbS.style.backgroundImage=PREVIEW(it.full);fit();}
+lbT.src=it.thumb;if(lbT.decode)await Promise.race([lbT.decode().catch(()=>{}),new Promise(r=>setTimeout(r,160))]);if(late())return;
+lbS.style.backgroundImage=PREVIEW(it.full);lbT.classList.toggle("soft",Math.abs(it.r-it.w/it.h)>.02);lbI.classList.add("off");lbI.alt=it.alt;fit();
+try{await decoded(it.full);if(late())return;lbI.src=it.full;if(lbI.decode)await lbI.decode();}catch(e){if(!late())lbT.classList.remove("soft");return;}
+if(late())return;lbI.classList.remove("off");
+const net=navigator.connection,next=set[(idx+step+set.length)%set.length];if(set.length>1&&!(net&&net.saveData))new Image().src=next.full;};
 const close=()=>{if(typeof lb.close==="function")lb.close();else{lb.removeAttribute("open");if(opener)opener.focus();}};
-document.addEventListener("click",e=>{const b=e.target.closest(".ph");if(!b)return;const list=b.closest("ul");if(!list)return;const bs=[...list.querySelectorAll(".ph")];set=bs.map(x=>{const im=x.querySelector("img"),fc=x.closest("figure")&&x.closest("figure").querySelector("figcaption");return{thumb:im.currentSrc||im.src,full:x.dataset.full,w:+x.dataset.w||1200,h:+x.dataset.h||1600,alt:im.alt,cap:fc?fc.textContent:""};});opener=b;if(typeof lb.showModal==="function")lb.showModal();else lb.setAttribute("open","");show(bs.indexOf(b));lbX.focus();});
-lbP.addEventListener("click",()=>show(idx-1));
+document.addEventListener("click",e=>{const b=e.target.closest(".ph");if(!b)return;const list=b.closest("ul");if(!list)return;const bs=[...list.querySelectorAll(".ph")];set=bs.map(x=>{const im=x.querySelector("img"),fc=x.closest("figure")&&x.closest("figure").querySelector("figcaption");return{thumb:im.currentSrc||im.src,r:im.getAttribute("width")/im.getAttribute("height"),full:x.dataset.full,w:+x.dataset.w||1200,h:+x.dataset.h||1600,alt:im.alt,cap:fc?fc.textContent:""};});opener=b;if(typeof lb.showModal==="function")lb.showModal();else lb.setAttribute("open","");show(bs.indexOf(b));lbX.focus();});
+lbP.addEventListener("click",()=>show(idx-1,-1));
 lbF.addEventListener("click",()=>show(idx+1));
 lbX.addEventListener("click",close);
 lb.addEventListener("click",e=>{if(e.target===lb)close();});
-lb.addEventListener("keydown",e=>{if(set.length<2)return;if(e.key==="ArrowRight"){e.preventDefault();show(idx+1);}else if(e.key==="ArrowLeft"){e.preventDefault();show(idx-1);}});
-lb.addEventListener("close",()=>{lbI.removeAttribute("src");if(opener&&document.contains(opener))opener.focus({preventScroll:true});});
+lb.addEventListener("keydown",e=>{if(set.length<2)return;if(e.key==="ArrowRight"){e.preventDefault();show(idx+1);}else if(e.key==="ArrowLeft"){e.preventDefault();show(idx-1,-1);}});
+lb.addEventListener("close",()=>{turn++;lbI.classList.add("off");lbI.removeAttribute("src");lbT.removeAttribute("src");if(opener&&document.contains(opener))opener.focus({preventScroll:true});});
 lb.addEventListener("touchstart",e=>{tx=e.touches.length===1?e.touches[0].clientX:null;},{passive:true});
-lb.addEventListener("touchend",e=>{if(tx===null||set.length<2)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)show(idx+(dx<0?1:-1));},{passive:true});
+lb.addEventListener("touchend",e=>{if(tx===null||set.length<2)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50){const d=dx<0?1:-1;show(idx+d,d);}},{passive:true});
 addEventListener("resize",()=>{if(lb.open)fit();});
 }
 </script>
@@ -2155,7 +2218,7 @@ kan:{k:"Summer 2026\u00a0· exchange option",h:"Kansai: Kyoto, Nara, Osaka, Kobe
 };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const render=id=>{const d=C[id]||C._;let h="";
-if(d.img)h+=`<img src="${T+d.img[0]}" alt="${esc(d.img[1])}" width="540" height="338" loading="lazy">`;
+if(d.img)h+=`<span class="pic wait" style='--pv:${PREVIEW(d.img[0])}'><img src="${T+d.img[0]}" alt="${esc(d.img[1])}" width="540" height="338"></span>`;
 h+=`<div class="mcb in"><p class="mck">${esc(d.k)}</p><h3>${esc(d.h)}</h3><p>${esc(d.p)}</p>`;
 if(d.f)h+=`<div class="mfig">${d.f.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>`;
 let b="";
@@ -2337,6 +2400,31 @@ addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(isOn())fitView();});
 const mac=/Mac|iPhone|iPad/.test(navigator.platform||"");const kb=box.querySelector(".sbk");if(kb)kb.textContent=mac?"⌘ K":"Ctrl K";btn.title="Search ("+(mac?"⌘ K":"Ctrl K")+")";btn.setAttribute("aria-keyshortcuts",mac?"Meta+K":"Control+K");
 }
+}
+</script>
+<script>
+{
+/* magnetic buttons: near the mouse, the label slides towards it and the edge of the pill swells there; both spring back. Only with a mouse, and never with reduced motion */
+const mouse=matchMedia("(hover:hover) and (pointer:fine)"),calm=matchMedia("(prefers-reduced-motion: reduce)"),system=matchMedia("(forced-colors: active)");
+const NEAR=70,SVG="http://www.w3.org/2000/svg",K=190,D=17;
+const all=[...document.querySelectorAll("[data-mag]")].map(b=>({b,v:[0,0,0,0,0],d:[0,0,0,0,0],t:[0,0,0,0,0],on:false}));
+const ready=o=>{if(o.svg)return;const{b}=o,l=document.createElement("span");l.className="mgl";l.append(...b.childNodes);o.svg=document.createElementNS(SVG,"svg");o.svg.setAttribute("class","mgs");o.svg.setAttribute("aria-hidden","true");o.path=document.createElementNS(SVG,"path");o.svg.append(o.path);b.append(o.svg,l);o.l=l;b.style.position="relative";};
+/* the outline of the pill, as points with their outward direction */
+const ring=(w,h)=>{const r=h/2,a=w/2-r,o=[],n=Math.max(4,Math.round(2*a/7));for(let i=0;i<n;i++)o.push([-a+2*a*i/n,-r,0,-1]);for(let i=0;i<=12;i++){const q=-Math.PI/2+Math.PI*i/12;o.push([a+r*Math.cos(q),r*Math.sin(q),Math.cos(q),Math.sin(q)]);}for(let i=1;i<n;i++)o.push([a-2*a*i/n,r,0,1]);for(let i=0;i<=12;i++){const q=Math.PI/2+Math.PI*i/12;o.push([-a+r*Math.cos(q),r*Math.sin(q),Math.cos(q),Math.sin(q)]);}return o;};
+/* v: label x, label y, swelling, and where it swells (x, y from the centre) */
+const draw=o=>{const[lx,ly,m,qx,qy]=o.v,cx=o.w/2+lx*.3,cy=o.h/2+ly*.3,p=o.ring.map(([x,y,nx,ny])=>{const g=m*Math.exp(-((x-qx)**2+(y-qy)**2)/1150);return[cx+x+nx*g,cy+y+ny*g];});
+let s="";p.forEach((a,i)=>{const b=p[(i+1)%p.length],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;s+=i?`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`:`M${mx.toFixed(1)} ${my.toFixed(1)}`;});const a=p[0],b=p[1];s+=`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${((a[0]+b[0])/2).toFixed(1)} ${((a[1]+b[1])/2).toFixed(1)}Z`;o.path.setAttribute("d",s);o.l.style.transform=`translate(${lx.toFixed(2)}px,${ly.toFixed(2)}px)`;};
+let px=-1e4,py=-1e4,raf=0,last=0;
+const aim=o=>{const r=o.b.getBoundingClientRect(),dx=Math.max(r.left-px,0,px-r.right),dy=Math.max(r.top-py,0,py-r.bottom),far=Math.hypot(dx,dy);if(!r.width||far>=NEAR){o.t=[0,0,0,o.v[3],o.v[4]];return false;}
+const f=1-far/NEAR,x=px-(r.left+r.width/2),y=py-(r.top+r.height/2),ux=x/(r.width/2+NEAR),uy=y/(r.height/2+NEAR),h2=r.height/2,a=r.width/2-h2,ex=Math.max(-a,Math.min(a,x)),ln=Math.hypot(x-ex,y)||1;
+o.t=[ux*13*f,uy*9*f,7*f*Math.min(1,Math.hypot(x/(r.width/2),y/h2)),ex+(x-ex)/ln*h2,y/ln*h2];
+if(!o.on){ready(o);o.w=r.width;o.h=r.height;o.ring=ring(o.w,o.h);o.v[3]=o.t[3];o.v[4]=o.t[4];o.on=true;draw(o);o.b.classList.add("mg");}return true;};
+const step=now=>{raf=0;const dt=Math.min(.032,(now-last)/1000||.016);last=now;let go=false;const use=mouse.matches&&!calm.matches&&!system.matches;
+all.forEach(o=>{if(!use)o.t=[0,0,0,0,0];else aim(o);if(!o.on)return;let rest=true;for(let i=0;i<5;i++){const n=2;for(let k=0;k<n;k++){o.d[i]+=((o.t[i]-o.v[i])*K-o.d[i]*D)*dt/n;o.v[i]+=o.d[i]*dt/n;}if(i<3&&(Math.abs(o.v[i])>.05||Math.abs(o.d[i])>.6||Math.abs(o.t[i])>.01))rest=false;}
+if(rest||!use){o.on=false;o.v=[0,0,0,0,0];o.d=[0,0,0,0,0];o.b.classList.remove("mg");o.l.style.transform="";}else{draw(o);go=true;}});if(go)wake();};
+const wake=()=>{if(!raf)raf=requestAnimationFrame(step);};
+if(all.length){addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!mouse.matches||calm.matches)return;px=e.clientX;py=e.clientY;wake();},{passive:true});
+document.documentElement.addEventListener("pointerleave",()=>{px=py=-1e4;wake();});addEventListener("blur",()=>{px=py=-1e4;wake();});}
 }
 </script>
 
