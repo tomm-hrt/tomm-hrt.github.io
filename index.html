@@ -130,6 +130,8 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5H14l4 4v13H6.5Z"/><path d="M14 3.5v4h4M9.5 12h5M9.5 15.5h5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.6v12.8L19 12Z" fill="currentColor"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </svg>
 
@@ -984,7 +986,24 @@ button.pin[data-p=tor] span{margin-bottom:-6px}}
 .smed figure{margin:0;display:grid;gap:7px}
 .smed figcaption{font-size:var(--t1);line-height:1.35;color:var(--mut)}
 .smed .ph img{aspect-ratio:16/9}
-.smed video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:10px;background:var(--card)}
+.vbox{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--card)}
+.vbox video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.vpl{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:0 0 14%;border:0;background:none;color:var(--silk);font:500 var(--t1)/1.2 "IBM Plex Sans",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s ease,visibility .2s}
+.vpl[hidden]{display:none}
+.vdi{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--gold);color:#1d1606;box-shadow:0 0 0 5px color-mix(in srgb,#0c3324 78%,transparent),0 10px 26px rgba(6,22,16,.45);transition:transform .16s var(--ease)}
+.vdi .ic{width:42px;height:42px}
+.vla{padding:7px 14px;border-radius:999px;background:color-mix(in srgb,#0c3324 88%,transparent)}
+.vpl:active .vdi{transform:scale(.94)}
+.vpl:focus-visible{outline:3px solid var(--gold);outline-offset:-6px;border-radius:12px}
+[data-s=on] .vpl{opacity:0;visibility:hidden}
+[data-s=load] .vdi .ic{opacity:.35}
+[data-s=load] .vdi::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid transparent;border-top-color:var(--silk);animation:vtu .8s linear infinite}
+@keyframes vtu{to{transform:rotate(1turn)}}
+@media (hover:hover) and (pointer:fine){.vpl:hover .vdi{transform:scale(1.07)}.vpl:active .vdi{transform:scale(.96)}}
+.vfs{margin-top:12px}
+.vfs[hidden]{display:none}
+.vms{margin-top:10px;font-size:var(--t1);line-height:1.35}
+.vms a{white-space:nowrap}
 .lgh{display:flex;align-items:center;gap:16px}
 .lgh img{flex:none;width:88px;height:auto}
 .rows{list-style:none;padding:0;border-top:1px solid var(--rule)}
@@ -1020,7 +1039,7 @@ button.pin[data-p=tor] span{margin-bottom:-6px}}
 </div>
 <div class="smed">
 <ul aria-label="Photo of the team"><li><figure><button class="ph" type="button" aria-haspopup="dialog" data-full="assets/sport/skiteam-team.jpg" data-w="1600" data-h="900"><img src="assets/sport/skiteam-team.jpg" alt="Seven skiers in helmets standing side by side in the snow and smiling, with snow-covered mountains behind them" width="1600" height="900" loading="lazy"></button><figcaption>Members of the team during the scouting weekend, December 2026</figcaption></figure></li></ul>
-<figure class="tvid"><video controls preload="none" playsinline poster="assets/sport/skiteam-teaser-poster.jpg" width="720" height="1280" aria-label="Ski week teaser, 30 seconds" aria-describedby="tvd"><source src="assets/sport/skiteam-teaser.mp4" type="video/mp4"><track kind="captions" src="assets/sport/skiteam-teaser.vtt" srclang="en" label="English"><a href="assets/sport/skiteam-teaser.mp4">Watch the teaser</a></video><figcaption>The teaser I made for the ski week, cut to 30 seconds for this page, with background music.</figcaption><p class="sr" id="tvd">Its title cards, in French, announce La Plagne, 6–13 March 2027, then show the scouting trip, the residences at the foot of the slopes, the slopes, powder snow, the three schools together and the afternoon activities.</p></figure>
+<div class="tvid"><figure><div class="vbox"><video controls preload="none" playsinline poster="assets/sport/skiteam-teaser-poster.jpg" width="720" height="1280" aria-label="Ski week teaser, 30 seconds" aria-describedby="tvd"><source src="assets/sport/skiteam-teaser.mp4" type="video/mp4"><track kind="captions" src="assets/sport/skiteam-teaser.vtt" srclang="en" label="English"><a href="assets/sport/skiteam-teaser.mp4">Watch the teaser</a></video><button class="vpl" type="button" aria-describedby="tvd" hidden><span class="vdi"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vla">Play the teaser</span></button></div><p class="sr" id="tvd">Its title cards, in French, announce La Plagne, 6–13 March 2027, then show the scouting trip, the residences at the foot of the slopes, the slopes, powder snow, the three schools together and the afternoon activities.</p><figcaption>The teaser I made for the ski week, cut to 30 seconds for this page, with background music.</figcaption></figure><p class="vms" role="status" hidden><span></span> <a href="assets/sport/skiteam-teaser.mp4" target="_blank" rel="noopener">Open the video file ↗</a></p><button class="btn vfs" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg>Full screen</button></div>
 </div>
 <div class="gset">
 <div class="ghd"><h3>Scouting La Plagne, December 2026</h3><div class="gnav"><button class="btn gp" type="button" aria-label="Previous photos of the scouting weekend">←</button><button class="btn gn" type="button" aria-label="Next photos of the scouting weekend">→</button></div></div>
@@ -1365,9 +1384,10 @@ ul+.pend,ol+.pend{margin-top:14px}
 .js .wait.in>img{opacity:1;transition:opacity .4s ease-out}
 @media print{.js .wait>img{opacity:1}}
 .ph:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#lb{padding:0;border:0;border-radius:14px;background:#0b1411;color:#e6eee9;max-width:96vw;max-height:96vh;max-height:96svh;min-width:min(340px,96vw);overflow:hidden}
-#lb[open]{display:block}
-#lb::backdrop{background:rgba(3,10,8,.88)}
+#lb,#vb{padding:0;border:0;border-radius:14px;background:#0b1411;color:#e6eee9;max-width:96vw;max-height:96vh;max-height:96svh;min-width:min(340px,96vw);overflow:hidden}
+#lb[open],#vb[open]{display:block}
+#lb::backdrop,#vb::backdrop{background:rgba(3,10,8,.88)}
+#vb video{display:block;width:auto;max-width:100%;margin-inline:auto;aspect-ratio:9/16;height:min(calc(96vh - 66px),calc(96vw*16/9));height:min(calc(96svh - 66px),calc(96vw*16/9))}
 .lbs{position:relative;overflow:hidden;margin-inline:auto;background:#16211d center/cover no-repeat}
 .lbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #lbT.soft{object-fit:cover;filter:blur(10px);transform:scale(1.08)}
@@ -1898,6 +1918,41 @@ document.querySelectorAll(".ph>img").forEach(im=>{if(!(im.complete&&im.naturalWi
 document.querySelectorAll('template[id^="cs-"]').forEach(t=>t.content.querySelectorAll("figure>img").forEach(wrap));
 const seen=e=>{const im=e.target,p=im.parentElement;if(im.tagName!=="IMG"||!p||!p.classList.contains("wait"))return;const go=()=>{p.classList.add("in");setTimeout(()=>p.classList.remove("wait","in"),460);};if(e.type==="error"||!im.decode)go();else im.decode().then(go,go);};
 document.addEventListener("load",seen,true);document.addEventListener("error",seen,true);
+}
+</script>
+<script>
+/* the teaser: a press anywhere on the picture plays it, full screen works from the first press, and a browser that refuses says so */
+{
+const fig=document.querySelector(".tvid"),v=fig.querySelector("video"),box=fig.querySelector(".vbox"),go=fig.querySelector(".vpl"),la=fig.querySelector(".vla"),fs=fig.querySelector(".vfs"),no=fig.querySelector(".vms");
+let slow=0,big=null,wide=false;
+const state=s=>{clearTimeout(slow);box.dataset.s=s;v.controls=s==="on";la.textContent=s==="load"?"Loading…":"Play the teaser";};
+const tell=t=>{no.firstChild.textContent=t;no.hidden=!t;};
+const out=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();else if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();if(big&&big.open)big.close();};
+const fail=()=>{if(box.dataset.s==="idle")return;wide=false;out();v.pause();state("idle");tell("The video could not play here.");};
+const start=()=>{if(!v.paused)return;
+if(box.dataset.s!=="on"){state("load");tell("");slow=setTimeout(()=>tell("Still loading."),6000);}
+if(v.error||v.networkState===3)v.load();
+v.play().catch(e=>{if(e.name!=="AbortError")fail();});};
+v.addEventListener("playing",()=>{const had=document.activeElement===go;state("on");tell("");if(had){v.tabIndex=0;v.focus({preventScroll:true});}});
+v.addEventListener("error",fail);v.querySelector("source").addEventListener("error",fail);
+/* at the end, back to the page and to the poster */
+v.addEventListener("ended",()=>{out();setTimeout(()=>{const had=document.activeElement===v;state("idle");v.load();if(had)go.focus({preventScroll:true});},400);});
+/* where full screen is refused: as large as the page allows */
+const large=()=>{if(!big){big=document.createElement("dialog");big.id="vb";big.setAttribute("aria-label","Ski week teaser");big.innerHTML='<div></div><div class="lbb"><p>Ski week teaser</p><button class="btn" type="button">Close</button></div>';document.body.append(big);
+big.querySelector("button").addEventListener("click",()=>big.close());big.addEventListener("click",e=>{if(e.target===big)big.close();});
+big.addEventListener("close",()=>{v.pause();box.prepend(v);fs.focus({preventScroll:true});});}
+if(!big.open){big.firstChild.append(v);big.showModal();}};
+/* iPhones only let the video itself go full screen, once its size is known */
+const enter=()=>{wide=false;try{v.webkitEnterFullscreen();}catch{large();return;}setTimeout(()=>{if(!v.webkitDisplayingFullscreen&&!v.paused)large();},1500);};
+const full=()=>{start();const ask=v.requestFullscreen||v.webkitRequestFullscreen;
+if(ask&&(document.fullscreenEnabled||document.webkitFullscreenEnabled))Promise.resolve(ask.call(v)).catch(large);
+else if(!v.webkitEnterFullscreen)large();else if(v.readyState)enter();else wide=true;};
+v.addEventListener("loadedmetadata",()=>{if(wide)enter();});
+go.addEventListener("click",start);fs.addEventListener("click",full);
+addEventListener("hashchange",()=>{if(!box.offsetParent){out();v.pause();}});
+/* its size and first images are fetched when the visitor gets near, so that it starts at once */
+new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){v.preload="metadata";io.disconnect();}},{rootMargin:"300px"}).observe(fig);
+state("idle");go.hidden=fs.hidden=false;
 }
 </script>
 <script>
