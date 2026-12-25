@@ -1420,11 +1420,13 @@ ul+.pend,ol+.pend{margin-top:14px}
 .dmr b{display:inline-block;min-width:6.5ch;font-weight:500;color:#dba646}
 .pled{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#f4cf7c;box-shadow:0 0 6px rgba(244,207,124,.8)}
 .pled.off{background:#5b6461;box-shadow:none}
-.dmb{display:flex;flex-wrap:wrap;gap:10px}
+.dmb,.dmi{display:flex;flex-wrap:wrap;gap:10px}
+.dmi{align-items:center;column-gap:16px}
+.dmi p{flex:1 1 280px;min-width:0}
 /* buttons to press and hold: no text selection, no scrolling and no menu under the finger */
 .hold,.lqb{position:relative;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* the liquid: a gold copy of the button, cut along a wave */
-.lqb{overflow:hidden}
+.lqb{overflow:hidden;min-width:12.3em}
 .lqo{position:absolute;inset:0;display:grid;place-items:center;background:var(--gold);color:#1d1606;clip-path:inset(100% 0 0);forced-color-adjust:none}
 .csp .dml{list-style:none;padding:0;display:grid;gap:4px;min-height:4.6em;font:500 var(--t1)/1.5 "IBM Plex Mono",monospace;color:var(--mut)}
 .dml li{animation:up .2s ease-out both}
@@ -1479,10 +1481,12 @@ ul+.pend,ol+.pend{margin-top:14px}
 <section><h3>Result</h3><p>A working AI detection model. Two limits showed up: the microcontroller’s memory, and the UART link, which capped how fast the board could send data. Moving that transfer to Ethernet would be the next improvement. A one-month internship gave me no measured detection rate or false-alarm count.</p></section>
 <section class="demo" aria-labelledby="dmH">
 <div class="dmh"><h3 id="dmH">Try the principle</h3><span class="sim">Simulated data</span></div>
-<p class="dmn">An illustration with made-up numbers, not data or code from EASii IC. The detector first learns the normal current, then raises an alarm only when the current stays abnormally high, which is what a latch-up does, and cuts the power. Hold the last button to inject a fault yourself: let go before the fourth sample, and it is ignored.</p>
+<p class="dmn">An illustration with made-up numbers, not data or code from EASii IC. The detector first learns the normal current, then raises an alarm only when the current stays abnormally high, which is what a latch-up does, and cuts the power.</p>
 <div class="scr"><svg class="dmc" viewBox="0 0 600 220" role="img" aria-label="Simulated supply current over 300 samples"></svg>
 <p class="dmr" aria-hidden="true"><span>CURRENT <b data-r="i">42 mA</b></span><span>SCORE <b data-r="s">0</b></span><span><i class="pled"></i>POWER <b data-r="p">ON</b></span></p></div>
-<div class="dmb"><button class="btn" type="button" data-run="spike">Brief spike</button><button class="btn fill" type="button" data-run="latch">Latch-up</button><button class="btn lqb" type="button" data-inject><span>Hold to inject a fault</span><span class="lqo" aria-hidden="true">Hold to inject a fault</span></button></div>
+<div class="dmb"><button class="btn" type="button" data-run="spike">Brief spike</button><button class="btn fill" type="button" data-run="latch">Latch-up</button></div>
+<div class="dmi"><button class="btn lqb" type="button" data-inject aria-describedby="dmW"><span>Hold to inject a fault</span><span class="lqo" aria-hidden="true">Hold to inject a fault</span></button>
+<p class="dmn" id="dmW">A latch-up is a fault that lasts. Here you choose how long: let go early and it is ignored, like a brief spike; hold until the button is full and the power is cut.</p></div>
 <ol class="dml"></ol>
 <p class="sr dmlive" role="status"></p>
 </section>
@@ -2124,7 +2128,7 @@ if(n>nf){nf=n;res=sim("hold",n);paint(EV+n);ilab(n<NEED?"Fault: "+n+" of "+NEED+
 tank(rm()?n/NEED:Math.min(1,el/(STEP*(NEED-1))),t);if(n===NEED){phase="full";t1=t;run(EV+n);}}
 else if(phase==="full"){if(t-t1>260)drain(t,520);}
 else{const k=Math.min(1,(t-t1)/out);tank(p0*(1-k)**2,t);if(k===1){cancelAnimationFrame(lr);lt=setTimeout(()=>ilab(IL),900);}}};
-holdable(ib,{down:()=>{clear();still();ib.style.minWidth=ib.offsetWidth+"px";nf=0;phase="in";t1=performance.now();lr=requestAnimationFrame(flow);},
+holdable(ib,{down:()=>{clear();still();nf=0;phase="in";t1=performance.now();lr=requestAnimationFrame(flow);},
 up:()=>{if(phase!=="in")return;if(!nf){nf=1;res=sim("hold",1);}ilab("Ignored: "+nf+" sample"+(nf>1?"s":""));drain(performance.now(),260);run(EV+nf);},
 tap:()=>{clear();still();res=sim("hold",1);run(EV);}});
 root.querySelectorAll("[data-run]").forEach(b=>b.addEventListener("click",()=>play(b.dataset.run)));
