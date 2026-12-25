@@ -1950,8 +1950,6 @@ document.addEventListener("load",seen,true);document.addEventListener("error",se
 {
 const fig=document.querySelector(".tvid"),q=s=>fig.querySelector(s),box=q(".vbox"),go=q(".vpl"),la=q(".vla"),fs=q(".vfs"),no=q(".vms"),words=q("track");
 let v=q("video");const file=v.src;
-/* a browser may wait for the captions before it starts: they join once it plays */
-words.remove();
 /* in Claude, a private copy of this page opens its files to the page, and may refuse them to a player that asks by itself */
 const ways=window.claude?["copy","text","file"]:["file","copy","text"];
 /* one player for each way: a player that has been refused once can stay stuck */
@@ -1959,11 +1957,13 @@ const el=ways.map((w,i)=>{if(!i&&w==="file")return v;const n=v.cloneNode(false);
 let press=0,at=0,hush=0,asked=false,wide=false,slow=0,part="",got=null,pic=null,big=null;const gave=[];
 const label=()=>{const s=box.dataset.s;la.textContent=s==="load"?"Loading…"+part:s==="img"?"Stop":"Play the teaser";};
 const tell=t=>{no.textContent=t;no.hidden=!t;};
-const state=s=>{clearTimeout(slow);box.dataset.s=s;v.controls=s==="on";label();if(s==="load")slow=setTimeout(()=>tell("Still loading."),6000);};
+const state=s=>{clearTimeout(slow);box.dataset.s=s;v.controls=s==="on";label();
+/* a browser may wait for the captions before it starts: they leave at the press and come back once the picture moves */
+if(s==="load"){words.remove();slow=setTimeout(()=>tell("Still loading."),6000);}else if(s!=="on")v.append(words);};
 /* back to loading after a false start: the keyboard goes back to the button */
 const again=()=>{const had=document.activeElement===v;state("load");if(had)go.focus({preventScroll:true});};
 const rest=t=>{press++;wide=false;out();v.pause();if(pic){pic.remove();pic=null;}state("idle");tell(t);};
-const show=n=>{if(n===v)return;v.pause();v.replaceWith(n);v=n;};
+const show=n=>{if(n===v)return;v.pause();if(words.parentNode===v)n.append(words);v.replaceWith(n);v=n;};
 /* the page's own copy, with how much of it has arrived */
 const bytes=()=>got??=fetch(file,{cache:"no-store"}).then(async r=>{if(!r.ok)throw Error(r.status);
 const all=+r.headers.get("content-length"),from=r.body.getReader(),list=[];let n=0;
