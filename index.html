@@ -1417,7 +1417,12 @@ ul+.pend,ol+.pend{margin-top:14px}
 .pled{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#f4cf7c;box-shadow:0 0 6px rgba(244,207,124,.8)}
 .pled.off{background:#5b6461;box-shadow:none}
 .dmb{display:flex;flex-wrap:wrap;gap:10px}
-.dml{list-style:none;padding:0;display:grid;gap:4px;min-height:4.6em;font:500 var(--t1)/1.5 "IBM Plex Mono",monospace;color:var(--mut)}
+/* buttons to press and hold: no text selection, no scrolling and no menu under the finger */
+.hold,.lqb{position:relative;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* the liquid: a gold copy of the button, cut along a wave */
+.lqb{overflow:hidden}
+.lqo{position:absolute;inset:0;display:grid;place-items:center;background:var(--gold);color:#1d1606;clip-path:inset(100% 0 0);forced-color-adjust:none}
+.csp .dml{list-style:none;padding:0;display:grid;gap:4px;min-height:4.6em;font:500 var(--t1)/1.5 "IBM Plex Mono",monospace;color:var(--mut)}
 .dml li{animation:up .2s ease-out both}
 @keyframes dlg{from{opacity:0;transform:translateY(10px) scale(.985)}}
 @keyframes fade{from{opacity:0}}
@@ -1470,10 +1475,10 @@ ul+.pend,ol+.pend{margin-top:14px}
 <section><h3>Result</h3><p>A working AI detection model. Two limits showed up: the microcontroller’s memory, and the UART link, which capped how fast the board could send data. Moving that transfer to Ethernet would be the next improvement. A one-month internship gave me no measured detection rate or false-alarm count.</p></section>
 <section class="demo" aria-labelledby="dmH">
 <div class="dmh"><h3 id="dmH">Try the principle</h3><span class="sim">Simulated data</span></div>
-<p class="dmn">An illustration with made-up numbers, not data or code from EASii IC. The detector first learns the normal current, then raises an alarm only when the current stays abnormally high, which is what a latch-up does, and cuts the power.</p>
+<p class="dmn">An illustration with made-up numbers, not data or code from EASii IC. The detector first learns the normal current, then raises an alarm only when the current stays abnormally high, which is what a latch-up does, and cuts the power. Hold the last button to inject a fault yourself: let go before the fourth sample, and it is ignored.</p>
 <div class="scr"><svg class="dmc" viewBox="0 0 600 220" role="img" aria-label="Simulated supply current over 300 samples"></svg>
 <p class="dmr" aria-hidden="true"><span>CURRENT <b data-r="i">42 mA</b></span><span>SCORE <b data-r="s">0</b></span><span><i class="pled"></i>POWER <b data-r="p">ON</b></span></p></div>
-<div class="dmb"><button class="btn" type="button" data-run="spike">Brief spike</button><button class="btn fill" type="button" data-run="latch">Latch-up</button></div>
+<div class="dmb"><button class="btn" type="button" data-run="spike">Brief spike</button><button class="btn fill" type="button" data-run="latch">Latch-up</button><button class="btn lqb" type="button" data-inject><span>Hold to inject a fault</span><span class="lqo" aria-hidden="true">Hold to inject a fault</span></button></div>
 <ol class="dml"></ol>
 <p class="sr dmlive" role="status"></p>
 </section>
@@ -1653,6 +1658,11 @@ ul+.pend,ol+.pend{margin-top:14px}
 .snko fieldset{min-width:0;margin:0;padding:0;border:0}
 .snko legend{padding:0;margin-bottom:8px;font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .snkch{display:flex;flex-wrap:wrap;gap:8px}
+.snkd div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:var(--t1)}
+/* the gauge fills while the button is held and empties as soon as it is released */
+.hdo{position:absolute;inset:-1.5px;display:grid;place-items:center;border-radius:inherit;background:#f0897b;color:#2a0f0a;clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0);transition:clip-path .2s ease-out;forced-color-adjust:none}
+.hold.dn .hdo{transition:none}
+.hold.ok .hdo{background:#7fe0a8;color:#0c2a1c}
 .snkch label{position:relative;display:inline-flex}
 .snkch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .snkch .o{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid rgba(246,243,234,.4);border-radius:999px;font-size:var(--t1)}
@@ -1709,7 +1719,7 @@ ul+.pend,ol+.pend{margin-top:14px}
                    |       \____________/|
                     \                    |
                      \                  /
-                      \________________/</pre><form class="snkf"><label for="snkN">Hello player, what is your nickname?</label><span class="snkr"><input id="snkN" name="n" maxlength="12" autocomplete="nickname" spellcheck="false" enterkeyhint="go"><button class="btn fill" type="submit" data-first>Continue</button></span></form></div><div class="snks" data-scr="menu" hidden><p class="snkt" tabindex="-1">What do you want to do, <span data-o="name"></span>?</p><div class="snkm" data-nav><button class="btn fill" type="button" data-a="play" data-f>Play</button><button class="btn" type="button" data-a="options">Options</button></div></div><div class="snks" data-scr="options" hidden><p class="snkt" tabindex="-1">Which settings do you want to change?</p><div class="snko"><fieldset><legend>Stadium size</legend><div class="snkch" data-k="size"></div></fieldset><fieldset><legend>Speed: one move every</legend><div class="snkch" data-k="speed"></div></fieldset><fieldset><legend>Snake colour</legend><div class="snkch" data-k="snake"></div></fieldset><fieldset><legend>Stadium colour</legend><div class="snkch" data-k="stage"></div></fieldset><fieldset><legend>Wall colour</legend><div class="snkch" data-k="wall"></div></fieldset></div><p class="snkerr" role="status" data-o="err"></p><div class="snkm"><button class="btn fill" type="button" data-a="menu">Back to the menu</button></div></div><div class="snkg" data-scr="game" hidden><canvas tabindex="0" aria-label="Snake stadium"></canvas><p class="snkpz" data-o="paused" hidden>Paused<small>Press Space or tap the stadium to resume</small></p></div><div class="snks" data-scr="over" hidden><p class="snkt" tabindex="-1">You lost: <span data-o="why"></span></p><p>Your score: <b data-o="final">0</b><span data-o="rank"></span></p><p class="snkl">Top 5 on this device</p><ol class="snktop" data-o="top"></ol><p class="snkcd"><span data-o="cd"></span><button class="btn" type="button" data-a="skip">Skip</button></p></div><div class="snks" data-scr="again" hidden><p class="snkt" tabindex="-1">Do you want to play again?</p><div class="snkm" data-nav><button class="btn fill" type="button" data-a="yes" data-f>Yes</button><button class="btn" type="button" data-a="no">No</button></div></div><div class="snks" data-scr="bye" hidden><p class="snkt" tabindex="-1">Thanks for playing, <span data-o="name"></span>!</p><div class="snkm"><button class="btn fill" type="button" data-a="menu" data-f>Back to the menu</button></div></div></div><div class="snkpad" role="group" aria-label="Direction buttons" hidden><button type="button" data-d="up" aria-label="Up">▲</button><button type="button" data-d="left" aria-label="Left">◀</button><button type="button" data-d="down" aria-label="Down">▼</button><button type="button" data-d="right" aria-label="Right">▶</button></div><ul class="snkleg"><li><i class="la"></i>Apple: one point, and the snake grows</li><li><i class="lp"></i>Poisoned apple: game over</li><li><i class="lo"></i>Obstacle: one more every 2 apples</li></ul><p class="sr" aria-live="polite" data-o="live"></p></section>
+                      \________________/</pre><form class="snkf"><label for="snkN">Hello player, what is your nickname?</label><span class="snkr"><input id="snkN" name="n" maxlength="12" autocomplete="nickname" spellcheck="false" enterkeyhint="go"><button class="btn fill" type="submit" data-first>Continue</button></span></form></div><div class="snks" data-scr="menu" hidden><p class="snkt" tabindex="-1">What do you want to do, <span data-o="name"></span>?</p><div class="snkm" data-nav><button class="btn fill" type="button" data-a="play" data-f>Play</button><button class="btn" type="button" data-a="options">Options</button></div></div><div class="snks" data-scr="options" hidden><p class="snkt" tabindex="-1">Which settings do you want to change?</p><div class="snko"><fieldset><legend>Stadium size</legend><div class="snkch" data-k="size"></div></fieldset><fieldset><legend>Speed: one move every</legend><div class="snkch" data-k="speed"></div></fieldset><fieldset><legend>Snake colour</legend><div class="snkch" data-k="snake"></div></fieldset><fieldset><legend>Stadium colour</legend><div class="snkch" data-k="stage"></div></fieldset><fieldset><legend>Wall colour</legend><div class="snkch" data-k="wall"></div></fieldset><fieldset class="snkd"><legend>Saved on this device</legend><div><button class="btn hold" type="button" data-hold><span>Hold to erase</span><span class="hdo" aria-hidden="true">Hold to erase</span></button><span role="status" data-o="saved"></span></div></fieldset></div><p class="snkerr" role="status" data-o="err"></p><div class="snkm"><button class="btn fill" type="button" data-a="menu">Back to the menu</button></div></div><div class="snkg" data-scr="game" hidden><canvas tabindex="0" aria-label="Snake stadium"></canvas><p class="snkpz" data-o="paused" hidden>Paused<small>Press Space or tap the stadium to resume</small></p></div><div class="snks" data-scr="over" hidden><p class="snkt" tabindex="-1">You lost: <span data-o="why"></span></p><p>Your score: <b data-o="final">0</b><span data-o="rank"></span></p><p class="snkl">Top 5 on this device</p><ol class="snktop" data-o="top"></ol><p class="snkcd"><span data-o="cd"></span><button class="btn" type="button" data-a="skip">Skip</button></p></div><div class="snks" data-scr="again" hidden><p class="snkt" tabindex="-1">Do you want to play again?</p><div class="snkm" data-nav><button class="btn fill" type="button" data-a="yes" data-f>Yes</button><button class="btn" type="button" data-a="no">No</button></div></div><div class="snks" data-scr="bye" hidden><p class="snkt" tabindex="-1">Thanks for playing, <span data-o="name"></span>!</p><div class="snkm"><button class="btn fill" type="button" data-a="menu" data-f>Back to the menu</button></div></div></div><div class="snkpad" role="group" aria-label="Direction buttons" hidden><button type="button" data-d="up" aria-label="Up">▲</button><button type="button" data-d="left" aria-label="Left">◀</button><button type="button" data-d="down" aria-label="Down">▼</button><button type="button" data-d="right" aria-label="Right">▶</button></div><ul class="snkleg"><li><i class="la"></i>Apple: one point, and the snake grows</li><li><i class="lp"></i>Poisoned apple: game over</li><li><i class="lo"></i>Obstacle: one more every 2 apples</li></ul><p class="sr" aria-live="polite" data-o="live"></p></section>
 <dl class="glance">
 <div><dt>Course</dt><dd>Algorithms and imperative programming, 5 sessions of 3 h 30</dd></div>
 <div><dt>Code</dt><dd>C in a Windows console, with Code::Blocks</dd></div>
@@ -2049,24 +2059,34 @@ const $=id=>document.getElementById(id);
 const cs=$("cs"),csK=$("csK"),csT=$("csT"),csP=$("csP"),csX=$("csX");
 let opener=null,stop=null;
 /* simulated latch-up detector: made-up current, a baseline learned on the first samples, an alarm only if the score stays high */
+/* press and hold with the mouse, a finger, Space or Enter. tap: a click with no press before it, as assistive technology sends */
+const holdable=(b,{down,up,tap})=>{let on="";const press=k=>{if(!on){on=k;down(k);}},free=()=>{if(on){const k=on;on="";up(k);}};
+b.addEventListener("pointerdown",e=>{if(e.button===0&&e.isPrimary)press("pointer");});
+["pointerup","pointercancel","pointerleave","blur"].forEach(k=>b.addEventListener(k,free));
+b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.repeat)press("key");}});
+b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();free();}});
+b.addEventListener("contextmenu",e=>e.preventDefault());
+b.addEventListener("click",e=>{if(e.detail===0)tap();});};
 const initDemo=root=>{
 const svg=root.querySelector(".dmc"),rI=root.querySelector('[data-r="i"]'),rS=root.querySelector('[data-r="s"]'),rP=root.querySelector('[data-r="p"]'),led=root.querySelector(".pled"),log=root.querySelector(".dml"),live=root.querySelector(".dmlive");
 const VW=Math.round(Math.max(300,Math.min(600,svg.getBoundingClientRect().width||600)));svg.setAttribute("viewBox","0 0 "+VW+" 220");
 const N=300,L=60,EV=150,X0=44,X1=VW-10,Y0=196,Y1=16,MAX=350,NEED=4;
 const X=i=>(X0+i*(X1-X0)/(N-1)).toFixed(1),Y=v=>(Y0-Math.min(v,MAX)/MAX*(Y0-Y1)).toFixed(1);
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-const sim=kind=>{const r=rng(11),base=[];for(let i=0;i<N;i++)base.push(42+6*Math.sin(2*Math.PI*i/50)+(r()-.5)*4);
+const sim=(kind,n=0)=>{const r=rng(11),base=[];for(let i=0;i<N;i++)base.push(42+6*Math.sin(2*Math.PI*i/50)+(r()-.5)*4);
 let mu=0,sd=0;for(let i=0;i<L;i++)mu+=base[i];mu/=L;for(let i=0;i<L;i++)sd+=(base[i]-mu)**2;sd=Math.sqrt(sd/L);
 const cur=[],sc=[];let run=0,det=-1;
 for(let i=0;i<N;i++){let v=base[i];
 if(kind==="spike"&&(i===EV||i===EV+1))v=i===EV?182:168;
-if(kind==="latch"&&i>=EV)v=det>=0?0:308+(r()-.5)*6;
+if(kind==="latch")n=N;if(n&&i>=EV){if(det>=0)v=0;else if(i<EV+n)v=308+(r()-.5)*6;}
 let q=null;if(i>=L&&det<0){q=Math.max(0,Math.min(100,Math.round(100*(v-mu)/(25*sd))));if(q>=80){run++;if(run>=NEED)det=i;}else run=0;}
 cur.push(v);sc.push(q);}
 const alarm=mu+.8*25*sd,ev=[[L-1,"Samples 0–59: normal current learned, mean "+Math.round(mu)+" mA"]];
 if(kind==="spike"){ev.push([EV,"Sample "+EV+": the current jumps to 182 mA"]);ev.push([EV+2,"Sample "+(EV+2)+": back to normal after 2 samples, no alarm"]);}
-if(kind==="latch"){ev.push([EV,"Sample "+EV+": the current jumps to 308 mA and stays there"]);ev.push([det,"Sample "+det+": score above 80 for "+NEED+" samples, latch-up detected"]);ev.push([det+1,"Sample "+(det+1)+": power cut, event saved"]);}
-const sum=kind==="latch"?"Latch-up detected at sample "+det+", power cut.":kind==="spike"?"Brief spike ignored, no alarm.":"Normal current, no alarm.";
+if(n)ev.push([EV,"Sample "+EV+": the current jumps to 308 mA"+(kind==="latch"?" and stays there":"")]);
+if(n&&det<0)ev.push([EV+n,"Sample "+(EV+n)+": back to normal after "+n+" sample"+(n>1?"s":"")+", no alarm"]);
+if(det>=0){ev.push([det,"Sample "+det+": score above 80 for "+NEED+" samples, latch-up detected"]);ev.push([det+1,"Sample "+(det+1)+": power cut, event saved"]);}
+const sum=det>=0?"Latch-up detected at sample "+det+", power cut.":n?"Fault of "+n+" sample"+(n>1?"s":"")+" ignored, no alarm.":kind==="spike"?"Brief spike ignored, no alarm.":"Normal current, no alarm.";
 return{cur,sc,det,alarm,ev,sum};};
 let g='';for(let v=0;v<=300;v+=100)g+='<line class="g" x1="'+X0+'" y1="'+Y(v)+'" x2="'+X1+'" y2="'+Y(v)+'"/><text x="'+(X0-6)+'" y="'+(+Y(v)+4)+'" text-anchor="end">'+v+'</text>';
 for(let i=0;i<N;i+=50)g+='<line class="g" x1="'+X(i)+'" y1="'+Y1+'" x2="'+X(i)+'" y2="'+Y0+'"/>';
@@ -2080,12 +2100,32 @@ svg.innerHTML=o;
 const i=Math.max(0,k-1),off=res.det>=0&&i>res.det,q=res.sc[i];
 rI.textContent=Math.round(res.cur[i])+" mA";rS.textContent=off?"–":q===null?"learning":q;rP.textContent=off?"OFF":"ON";led.classList.toggle("off",off);
 const due=res.ev.filter(e=>e[0]<k);for(;shown<due.length;shown++){const li=document.createElement("li");li.textContent=due[shown][1];log.appendChild(li);}};
-const play=kind=>{cancelAnimationFrame(raf);res=sim(kind);live.textContent="";log.replaceChildren();shown=0;svg.setAttribute("aria-label","Simulated supply current over 300 samples. "+res.sum);
-if(rm()||kind==="normal"){paint(N);if(kind!=="normal")live.textContent=res.sum;return;}
-const t0=performance.now();const step=t=>{const k=Math.min(N,Math.floor((t-t0)/9)+1);paint(Math.max(1,k));if(k<N)raf=requestAnimationFrame(step);else live.textContent=res.sum;};raf=requestAnimationFrame(step);};
+const say=()=>svg.setAttribute("aria-label","Simulated supply current over 300 samples. "+res.sum);
+const clear=()=>{cancelAnimationFrame(raf);live.textContent="";log.replaceChildren();shown=0;};
+const run=from=>{say();if(rm()){paint(N);live.textContent=res.sum;return;}
+const t0=performance.now();const step=t=>{const k=Math.min(N,from+Math.max(0,Math.floor((t-t0)/9))+1);paint(k);if(k<N)raf=requestAnimationFrame(step);else live.textContent=res.sum;};raf=requestAnimationFrame(step);};
+const play=kind=>{clear();still();res=sim(kind);if(kind==="normal"){say();paint(N);}else run(0);};
+/* hold to inject a fault: the current stays high and the button fills up as long as it is held. Four samples in a row raise the alarm, the power is cut and the tank empties */
+const ib=root.querySelector("[data-inject]"),io=ib.querySelector(".lqo"),IL=io.textContent,STEP=360;
+let lr=0,lt=0,phase="",t1=0,p0=0,lvl=0,nf=0;
+const ilab=t=>{ib.firstElementChild.textContent=t;io.textContent=t;};
+const tank=(p,t)=>{lvl=p;const w=ib.clientWidth,h=ib.clientHeight,a=rm()?0:3.2*Math.min(1,p*7)*Math.min(1,(1-p)*6),y=h*(1-p);let d="";
+if(p>0){d="M0 "+h;for(let x=0;x<w+6;x+=6)d+="L"+x+" "+(y+a*Math.sin(x/21+t/150)+a*.55*Math.sin(x/12-t/210)).toFixed(1);d+="L"+(w+6)+" "+h+"Z";}
+io.style.clipPath=d?'path("'+d+'")':"";};
+const still=()=>{cancelAnimationFrame(lr);clearTimeout(lt);phase="";tank(0,0);ilab(IL);};
+const drain=(t,ms)=>{phase="out";t1=t;p0=lvl;out=ms;};let out=0;
+const flow=t=>{lr=requestAnimationFrame(flow);
+if(phase==="in"){const el=Math.max(0,t-t1),n=Math.min(NEED,1+Math.floor(el/STEP));
+if(n>nf){nf=n;res=sim("hold",n);paint(EV+n);ilab(n<NEED?"Fault: "+n+" of "+NEED+" samples":"Latch-up: power cut");}
+tank(rm()?n/NEED:Math.min(1,el/(STEP*(NEED-1))),t);if(n===NEED){phase="full";t1=t;run(EV+n);}}
+else if(phase==="full"){if(t-t1>260)drain(t,520);}
+else{const k=Math.min(1,(t-t1)/out);tank(p0*(1-k)**2,t);if(k===1){cancelAnimationFrame(lr);lt=setTimeout(()=>ilab(IL),900);}}};
+holdable(ib,{down:()=>{clear();still();ib.style.minWidth=ib.offsetWidth+"px";nf=0;phase="in";t1=performance.now();lr=requestAnimationFrame(flow);},
+up:()=>{if(phase!=="in")return;if(!nf){nf=1;res=sim("hold",1);}ilab("Ignored: "+nf+" sample"+(nf>1?"s":""));drain(performance.now(),260);run(EV+nf);},
+tap:()=>{clear();still();res=sim("hold",1);run(EV);}});
 root.querySelectorAll("[data-run]").forEach(b=>b.addEventListener("click",()=>play(b.dataset.run)));
 play("normal");
-return()=>cancelAnimationFrame(raf);};
+return()=>{cancelAnimationFrame(raf);cancelAnimationFrame(lr);clearTimeout(lt);};};
 /* TIPE chart: a crosshair reads both curves; arrow keys step through time */
 const initChart=f=>{const w=f.querySelector(".fchw"),tip=f.querySelector(".fcht");if(!w||!tip)return;const M=f.dataset.m.split(",").map(Number),S=+f.dataset.s||.02,h=f.dataset.h.split(",").map(Number);const meas=t=>{const x=t/S,i=Math.min(M.length-2,Math.max(0,Math.floor(x)));return M[i]+(M[i+1]-M[i])*(x-i);};const hov=t=>h[1]+h[2]*Math.cos(2*Math.PI*h[0]*t+h[3]);const tT=tip.querySelector(".fctt"),vH=tip.querySelector(".fcvh"),vM=tip.querySelector(".fcvm");let cur=null;const svg=()=>[...f.querySelectorAll("svg")].find(x=>x.getBoundingClientRect().width>0);const geo=x=>x.dataset.g.split(",").map(Number);const show=t=>{const s=svg();if(!s)return;t=Math.min(3,Math.max(0,t));cur=t;const[L,R,T,B,lo,hi,W]=geo(s),X=L+(R-L)*t/3,Y=n=>B-(B-T)*(n-lo)/(hi-lo),m=meas(t),v=hov(t);const g=s.querySelector(".fcx"),l=g.querySelector("line"),c=g.querySelectorAll("circle");g.setAttribute("visibility","visible");l.setAttribute("x1",X);l.setAttribute("x2",X);c[0].setAttribute("cx",X);c[0].setAttribute("cy",Y(m));c[1].setAttribute("cx",X);c[1].setAttribute("cy",Y(v));tT.textContent=t.toFixed(2)+" s";vH.textContent=Math.round(v)+" N";vM.textContent=Math.round(m)+" N";tip.hidden=false;const r=s.getBoundingClientRect(),wr=w.getBoundingClientRect(),px=r.left-wr.left+X/W*r.width,tw=tip.offsetWidth;tip.style.left=Math.round(px+14+tw>wr.width?Math.max(0,px-14-tw):px+14)+"px";};const hide=()=>{tip.hidden=true;f.querySelectorAll(".fcx").forEach(g=>g.setAttribute("visibility","hidden"));};const at=e=>{const s=svg();if(!s)return;const[L,R,,,,,W]=geo(s),r=s.getBoundingClientRect(),t=((e.clientX-r.left)/r.width*W-L)/(R-L)*3;if(t<-.03||t>3.03){hide();return;}show(t);};w.addEventListener("pointermove",at);w.addEventListener("pointerdown",at);w.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")hide();});w.addEventListener("focus",()=>show(cur===null?0:cur));w.addEventListener("blur",hide);w.addEventListener("keydown",e=>{const k=e.key,d=k==="ArrowRight"?.05:k==="ArrowLeft"?-.05:0;if(d){e.preventDefault();show((cur===null?0:cur)+d);}else if(k==="Home"||k==="End"){e.preventDefault();show(k==="Home"?0:3);}});};
 /* Snake: a web port of Tom's C console game, same rules: a poisoned apple 3 times out of 10, an obstacle every 2 apples, a top 5 */
@@ -2163,9 +2203,23 @@ mk("speed",SPEED.map(v=>[v,v+" ms"]));
 q(".snko").addEventListener("change",e=>{const i=e.target,k=i.name.slice(4),v=k==="speed"?+i.value:i.value;
 if(["snake","stage","wall"].includes(k)&&["snake","stage","wall"].some(o=>o!==k&&opt[o]===v)){set("err","The snake, the stadium and the walls need three different colours.");q('input[name="snk-'+k+'"][value="'+opt[k]+'"]').checked=true;return;}
 opt[k]=v;set("err","");paint();});};
+/* hold to erase the nickname and the scores. With the keyboard a short press asks for a second one instead, so nothing depends on timing */
+const eb=q("[data-hold]"),eo=eb.querySelector(".hdo"),EL=eo.textContent,HOLD=1200;let er=0,et=0,armed=false;
+const elab=t=>{eb.firstElementChild.textContent=t;eo.textContent=t;},gauge=p=>eb.style.setProperty("--p",p.toFixed(3));
+const saved=()=>{clearTimeout(et);const n=top5().length,me=String(store.get("name",""));eb.hidden=!n&&!me;eb.className="btn hold";eb.style.minWidth="";armed=false;elab(EL);gauge(0);
+set("saved",n||me?[me&&"Nickname "+me,n&&n+" score"+(n>1?"s":"")].filter(Boolean).join(", "):"Nothing yet");};
+const arm=()=>{armed=true;elab("Press again to erase");};
+const wipe=()=>{armed=false;["name","top5"].forEach(k=>{try{localStorage.removeItem("snake-"+k);}catch(e){}});name="";q("#snkN").value="";set("name","Guest");
+eb.style.minWidth=eb.offsetWidth+"px";eb.className="btn hold ok";gauge(1);elab("Erased");set("saved","Nickname and scores erased");
+et=setTimeout(()=>{const had=document.activeElement===eb;saved();if(had)q('[data-scr="options"] [data-a="menu"]').focus({preventScroll:true});},2000);};
+holdable(eb,{down:()=>{if(eb.classList.contains("ok"))return;if(armed){wipe();return;}const t0=performance.now();eb.classList.add("dn");
+const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/HOLD));gauge(rm()?Math.floor(p*4)/4:p);if(p<1)er=requestAnimationFrame(f);else wipe();};er=requestAnimationFrame(f);},
+up:k=>{cancelAnimationFrame(er);if(!eb.classList.contains("dn"))return;eb.classList.remove("dn");gauge(0);if(k==="key")arm();else set("saved","Keep holding to the end");},
+tap:()=>{if(armed)wipe();else if(!eb.classList.contains("ok"))arm();}});
+eb.addEventListener("blur",()=>{if(armed){armed=false;elab(EL);}});
 q(".snkf").addEventListener("submit",e=>{e.preventDefault();name=(q("#snkN").value.trim()||"Guest").slice(0,12);store.put("name",name);set("name",name);show("menu");});
 root.addEventListener("click",e=>{const d=e.target.closest("[data-d]");if(d){turn(DIRS[d.dataset.d]);return;}const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
-if(a==="play")start();else if(a==="options"){buildOpts();show("options");}else if(a==="menu"||a==="yes")show("menu");else if(a==="no")show("bye");else if(a==="skip")ask();else if(a==="pause"){if(paused)resume();else pause();}});
+if(a==="play")start();else if(a==="options"){buildOpts();saved();show("options");}else if(a==="menu"||a==="yes")show("menu");else if(a==="no")show("bye");else if(a==="skip")ask();else if(a==="pause"){if(paused)resume();else pause();}});
 root.addEventListener("keydown",e=>{if(scr==="game"){const k=e.key.length===1?e.key.toLowerCase():e.key,m={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",z:"up",s:"down",a:"left",q:"left",d:"right"}[k];
 if(m){e.preventDefault();turn(DIRS[m]);}else if((k===" "&&!e.target.closest("button"))||k==="p"){e.preventDefault();if(paused)resume();else pause();}return;}
 const nav=e.target.closest("[data-nav]");if(nav&&/^Arrow/.test(e.key)){const bs=[...nav.querySelectorAll("button")],i=bs.indexOf(e.target);
@@ -2180,7 +2234,7 @@ root.addEventListener("focusout",e=>{if(scr==="game"&&!root.contains(e.relatedTa
 const vis=()=>{if(document.hidden)pause();};document.addEventListener("visibilitychange",vis);
 const ro="ResizeObserver" in window?new ResizeObserver(()=>{if(scr==="game"&&L){fit();draw();}}):null;if(ro)ro.observe(board);
 q("#snkN").value=name;set("name",name||"Guest");paint();show("welcome",true);
-return()=>{over=true;clearTimeout(timer);clearInterval(cdT);document.removeEventListener("visibilitychange",vis);if(ro)ro.disconnect();};};
+return()=>{over=true;clearTimeout(timer);clearInterval(cdT);clearTimeout(et);cancelAnimationFrame(er);document.removeEventListener("visibilitychange",vis);if(ro)ro.disconnect();};};
 const openCs=(key,from)=>{const t=$("cs-"+key);if(!t||!cs)return;opener=from||document.activeElement;csK.textContent=t.dataset.k;csT.textContent=t.dataset.t;csP.replaceChildren(t.content.cloneNode(true));csP.scrollTop=0;
 if(typeof cs.showModal==="function")cs.showModal();else cs.setAttribute("open","");csX.focus();const d=csP.querySelector(".demo");if(d)stop=initDemo(d);const fc=csP.querySelector(".fch");if(fc)initChart(fc);
 const sg=csP.querySelector(".snk");if(sg){stop=initSnake(sg);if(from&&from.dataset&&from.dataset.play){const f=matchMedia("(pointer:fine)").matches?sg.querySelector("#snkN"):sg.querySelector("[data-first]");if(f)f.focus();}}};
