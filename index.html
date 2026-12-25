@@ -102,6 +102,8 @@ body.js main>.view.on{display:block}
 <body>
 <script>
 document.body.classList.add("js");
+/* iPhones only show that a button is being pressed (:active) on a page that listens to touches */
+document.addEventListener("touchstart",()=>{},{passive:true});
 {const h=location.hash.slice(1);if((h===""||h==="welcome")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("boot1");addEventListener("DOMContentLoaded",()=>setTimeout(()=>document.documentElement.classList.remove("boot1"),1500));}}
 {
 const views=()=>[...document.querySelectorAll("main>.view")];
